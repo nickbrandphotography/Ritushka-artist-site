@@ -2,8 +2,9 @@
 // No npm dependency — everything goes over fetch.
 // If env vars are absent, falls back to console logging so the site never breaks.
 
-const URL_ = process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
+// UPSTASH_* when added by hand; KV_REST_API_* when connected through Vercel → Storage.
+const URL_ = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 export const storeEnabled = Boolean(URL_ && TOKEN);
 
 export async function redis(command: (string | number)[]): Promise<any> {
