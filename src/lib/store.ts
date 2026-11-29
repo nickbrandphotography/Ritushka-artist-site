@@ -6,7 +6,7 @@ const URL_ = process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
 export const storeEnabled = Boolean(URL_ && TOKEN);
 
-async function redis(command: (string | number)[]): Promise<any> {
+export async function redis(command: (string | number)[]): Promise<any> {
   if (!storeEnabled) return null;
   const res = await fetch(URL_!, {
     method: 'POST',
@@ -19,7 +19,7 @@ async function redis(command: (string | number)[]): Promise<any> {
   return json.result;
 }
 
-async function pipeline(commands: (string | number)[][]): Promise<any[]> {
+export async function pipeline(commands: (string | number)[][]): Promise<any[]> {
   if (!storeEnabled) return [];
   const res = await fetch(`${URL_}/pipeline`, {
     method: 'POST',

@@ -2,12 +2,15 @@ import type { Metadata } from 'next';
 import { listEnquiries, storeEnabled } from '@/lib/store';
 import { mailEnabled } from '@/lib/mailer';
 import AdminBoard from '@/components/AdminBoard';
+import { listLinkStats } from '@/lib/tracking';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Studio Admin', robots: { index: false, follow: false } };
 
 export default async function AdminPage() {
   const enquiries = storeEnabled ? await listEnquiries() : [];
+  const opens = storeEnabled ? await listLinkStats().catch(() => []) : [];
+  const fmt = (t: number) => t ? new Date(t).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', dateStyle: 'medium', timeStyle: 'short' }) : '—';
   return (
     <div className="mx-auto max-w-content px-5 py-10 sm:px-8">
       <header className="flex flex-wrap items-baseline justify-between gap-3 border-b border-sand pb-5">
@@ -36,6 +39,28 @@ export default async function AdminPage() {
         </p>
       )}
       <AdminBoard initial={enquiries} />
+      <section className="mt-12">
+        <h2 className="font-serif text-2xl text-ink">Outreach PDF opens</h2>
+        <p className="mt-1 text-sm text-ink/65">
+          Opens are counted only from a real browser. “Link checks” include automatic scans by the
+          recipient’s email security, so a check without an open usually means nobody has looked yet.
+        </p>
+        {opens.length === 0 ? (
+          <p className="mt-4 text-sm text-ink/65">No tracked links opened yet.</p>
+        ) : (
+          <table className="mt-4 w-full text-left text-sm">
+            <thead className="text-ink/65"><tr><th className="py-2 pr-4">Recipient</th><th className="pr-4">Opens</th><th className="pr-4">First opened</th><th className="pr-4">Last opened</th><th>Link checks</th></tr></thead>
+            <tbody>
+              {opens.map(o => (
+                <tr key={o.code} className="border-t border-sand">
+                  <td className="py-2 pr-4">{o.label}</td><td className="pr-4">{o.opens}</td>
+                  <td className="pr-4">{fmt(o.firstOpen)}</td><td className="pr-4">{fmt(o.lastOpen)}</td><td>{o.hits}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
     </div>
   );
 }
