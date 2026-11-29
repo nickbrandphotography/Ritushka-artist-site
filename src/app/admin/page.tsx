@@ -8,7 +8,11 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Studio Admin', robots: { index: false, follow: false } };
 
 export default async function AdminPage() {
-  const enquiries = storeEnabled ? await listEnquiries() : [];
+  // A deleted or unreachable database must not take the whole page down.
+  let storeError = '';
+  const enquiries = storeEnabled
+    ? await listEnquiries().catch(err => { storeError = String(err?.cause?.code || err?.message || err); return []; })
+    : [];
   const opens = storeEnabled ? await listLinkStats().catch(() => []) : [];
   const fmt = (t: number) => t ? new Date(t).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', dateStyle: 'medium', timeStyle: 'short' }) : '—';
   return (
@@ -17,6 +21,14 @@ export default async function AdminPage() {
         <h1 className="font-serif text-3xl text-ink">Studio enquiries</h1>
         <p className="text-sm text-ink/65">{enquiries.length} total</p>
       </header>
+      {storeError && (
+        <p className="mt-6 rounded-md bg-red-50 p-4 text-sm text-red-900">
+          <strong>The database can’t be reached</strong> ({storeError}), so enquiries and outreach PDF
+          opens aren’t being saved. Enquiries still reach your inbox by email. Create a new Upstash Redis
+          database, update <code>UPSTASH_REDIS_REST_URL</code> and <code>UPSTASH_REDIS_REST_TOKEN</code> in
+          Vercel, then redeploy.
+        </p>
+      )}
       {!storeEnabled && !mailEnabled && (
         <p className="mt-6 rounded-md bg-red-50 p-4 text-sm text-red-900">
           <strong>Enquiries are being lost.</strong> Neither storage nor email is configured, so the
