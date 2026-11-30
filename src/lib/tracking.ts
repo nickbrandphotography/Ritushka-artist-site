@@ -84,14 +84,18 @@ export async function notifyFirstOpen(code: string): Promise<void> {
   // Fifty Pages of Shades links are Nick's outreach: alert him, not the studio.
   const fifty = /\(Fifty Pages\)\s*$/.test(label) && process.env.FIFTY_NOTIFY_EMAIL;
   const to = fifty || process.env.TRACKING_NOTIFY_EMAIL || process.env.ENQUIRY_NOTIFY_EMAIL || site.contact.email;
+  // Same verified sending address, but name Nick's alerts so they don't look like they're from Rita.
+  const sender = fifty ? `Fifty Pages – PDF alerts <${(from.match(/<([^>]+)>/) || [, from])[1]}>` : from;
   const when = new Date().toLocaleString('en-AU', { timeZone: 'Australia/Sydney', dateStyle: 'medium', timeStyle: 'short' });
   await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from, to: [to],
+      from: sender, to: [to],
       subject: `PDF opened: ${label}`,
       text: `${label} opened their PDF link for the first time on ${when} (Sydney time).\n\nLink code: ${code}`,
     }),
-  }).catch(err => console.error('[tracking] notify failed', err));
+  })
+    .then(async res => { if (!res.ok) console.error('[tracking] notify refused', res.status, await res.text()); })
+    .catch(err => console.error('[tracking] notify failed', err));
 }
