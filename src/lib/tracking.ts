@@ -80,8 +80,10 @@ export async function notifyFirstOpen(code: string): Promise<void> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
   const from = process.env.RESEND_FROM || 'Ritushka Studio <onboarding@resend.dev>';
-  const to = process.env.TRACKING_NOTIFY_EMAIL || process.env.ENQUIRY_NOTIFY_EMAIL || site.contact.email;
   const label = labelFor(code);
+  // Fifty Pages of Shades links are Nick's outreach: alert him, not the studio.
+  const fifty = /\(Fifty Pages\)\s*$/.test(label) && process.env.FIFTY_NOTIFY_EMAIL;
+  const to = fifty || process.env.TRACKING_NOTIFY_EMAIL || process.env.ENQUIRY_NOTIFY_EMAIL || site.contact.email;
   const when = new Date().toLocaleString('en-AU', { timeZone: 'Australia/Sydney', dateStyle: 'medium', timeStyle: 'short' });
   await fetch('https://api.resend.com/emails', {
     method: 'POST',
