@@ -7,14 +7,34 @@ const IMAGE_FIELD = 'Image URLs';
 const OPEN_SECTIONS = new Set(['Identification', 'Artwork & Story', 'Dimensions', 'Pricing & Sale']);
 const input = 'w-full rounded-md border border-sand bg-white px-3 py-2 text-sm text-ink focus:border-sea focus:outline-none';
 
+/** Decode a photo. createImageBitmap first; if the browser can't (Safari with
+ *  some HEIC files, older Safari generally), fall back to an <img> element,
+ *  which is how Safari reads iPhone/Mac HEIC photos. */
+async function decode(file: File): Promise<{ src: CanvasImageSource; width: number; height: number }> {
+  try {
+    const bmp = await createImageBitmap(file);
+    return { src: bmp, width: bmp.width, height: bmp.height };
+  } catch {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return { src: img, width: img.naturalWidth, height: img.naturalHeight };
+    } finally {
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+  }
+}
+
 /** Resize a photo in the browser to max 2400 px on the long side, as JPEG. */
 async function resize(file: File): Promise<Blob> {
-  const img = await createImageBitmap(file);
+  const img = await decode(file);
   const scale = Math.min(1, 2400 / Math.max(img.width, img.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(img.width * scale);
   canvas.height = Math.round(img.height * scale);
-  canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
+  canvas.getContext('2d')!.drawImage(img.src, 0, 0, canvas.width, canvas.height);
   return new Promise((ok, fail) => canvas.toBlob(b => (b ? ok(b) : fail(new Error('resize failed'))), 'image/jpeg', 0.88));
 }
 
@@ -76,16 +96,28 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
     const urls: string[] = [];
     for (const f of Array.from(files)) {
       setBusy(`Uploading ${f.name}…`);
+      let jpeg: Blob;
+      try {
+        jpeg = await resize(f);
+      } catch (err) {
+        console.error('[upload] could not read', f.name, f.type, err);
+        setBusy('');
+        setMsg(/\.(heic|heif)$/i.test(f.name) || /hei[cf]/i.test(f.type)
+          ? `“${f.name}” is a HEIC photo, which this browser can’t read. Open this page in Safari, or export the photo as JPEG first (in Photos: File → Export → Export 1 Photo → JPEG).`
+          : `“${f.name}” couldn’t be read as a photo (${f.type || 'unknown type'}). Try exporting it as a JPEG first.`);
+        return;
+      }
       const fd = new FormData();
-      fd.append('file', new File([await resize(f)], f.name, { type: 'image/jpeg' }));
+      fd.append('file', new File([jpeg], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }));
       fd.append('id', edit['Inventory ID'] || 'new');
-      const res = await fetch('/api/admin/artworks/upload', { method: 'POST', body: fd });
-      const json = await res.json().catch(() => ({}));
+      const res = await fetch('/api/admin/artworks/upload', { method: 'POST', body: fd, credentials: 'same-origin' })
+        .catch(() => null);
+      const json = res ? await res.json().catch(() => ({})) : { error: 'network' };
       if (!json.ok) {
         setBusy('');
         setMsg(json.error === 'blob-not-configured'
           ? 'Photo storage isn’t set up yet: connect a Blob store to this project in Vercel → Storage, then redeploy.'
-          : `Upload failed: ${json.error || res.status}`);
+          : `Upload failed: ${json.error || res?.status}${res?.status === 401 ? ' — your login has expired; reload the page and sign in again.' : ''}`);
         return;
       }
       urls.push(json.url);
