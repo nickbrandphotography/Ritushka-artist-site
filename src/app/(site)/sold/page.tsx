@@ -7,9 +7,11 @@ import JsonLd from '@/components/JsonLd';
 import { soldWorks } from '@/lib/data';
 import { buildMetadata } from '@/lib/seo';
 import { graph, worksListPageSchema } from '@/lib/schema';
+import { applyLive } from '@/lib/live';
 const description = 'An archive of sold paintings by Ritushka with the price each achieved. Browse past works and commission a related piece in your size and palette.';
 export const metadata = buildMetadata({ title: 'Sold Paintings — Archive of Past Works', description, path: '/sold' });
-export default function Sold() {
+export default async function Sold() {
+  await applyLive();
   const works = soldWorks();
   return (
     <Container className="py-14">

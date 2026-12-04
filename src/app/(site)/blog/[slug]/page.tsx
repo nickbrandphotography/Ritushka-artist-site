@@ -8,9 +8,11 @@ import JsonLd from '@/components/JsonLd';
 import { blog, getPost, getCollection } from '@/lib/data';
 import { buildMetadata } from '@/lib/seo';
 import { graph, articleSchema, breadcrumbSchema } from '@/lib/schema';
+import { applyLive } from '@/lib/live';
 
 export function generateStaticParams() { return blog.map(p => ({ slug: p.slug })); }
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  await applyLive();
   const p = getPost(params.slug); if (!p) return {};
   return buildMetadata({ title: p.seoTitle, description: p.metaDescription, path: `/blog/${p.slug}`, image: p.image, type: 'article' });
 }
@@ -40,7 +42,8 @@ function render(body: string): ReactNode[] {
   return out;
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
+export default async function BlogPostPage({ params }: { params: { slug: string } }) {
+  await applyLive();
   const p = getPost(params.slug);
   if (!p) notFound();
   const coll = getCollection(p.relatedCollection);

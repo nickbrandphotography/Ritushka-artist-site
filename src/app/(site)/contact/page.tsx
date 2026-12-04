@@ -5,8 +5,10 @@ import PageWatermark from '@/components/PageWatermark';
 import { site } from '@/site.config';
 import { instagramHandle } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
+import { applyLive } from '@/lib/live';
 export const metadata = buildMetadata({ title: 'Contact the Studios — Lane Cove & Surry Hills, Sydney', description: 'Contact Ritushka\'s studios in Lane Cove and at NITA Gallery, Surry Hills, Sydney to enquire about original paintings, commissions, trade programs or studio visits by appointment.', path: '/contact' });
-export default function Contact() {
+export default async function Contact() {
+  await applyLive();
   const ig = instagramHandle();
   return (
     <PageWatermark src="/about/watermark-contact.jpg">

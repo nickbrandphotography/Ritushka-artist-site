@@ -10,14 +10,17 @@ import { artworks, getArtwork, relatedArtworks, mockupsForArtwork, collectionNam
 import { isInPrintProgramme } from '@/lib/prints';
 import { buildMetadata } from '@/lib/seo';
 import { graph, visualArtworkSchema, breadcrumbSchema } from '@/lib/schema';
+import { applyLive } from '@/lib/live';
 
 export function generateStaticParams() { return artworks.map(a => ({ slug: a.slug })); }
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  await applyLive();
   const a = getArtwork(params.slug); if (!a) return {};
   return buildMetadata({ title: a.seoTitle, description: a.metaDescription, path: `/artwork/${a.slug}`, image: a.image });
 }
 
-export default function ArtworkPage({ params }: { params: { slug: string } }) {
+export default async function ArtworkPage({ params }: { params: { slug: string } }) {
+  await applyLive();
   const a = getArtwork(params.slug); if (!a) notFound();
   const related = relatedArtworks(a);
   const mocks = mockupsForArtwork(a.slug);
@@ -98,7 +101,9 @@ export default function ArtworkPage({ params }: { params: { slug: string } }) {
               <dt className="text-ink/65">Palette</dt>
               <dd className="capitalize">{a.palette}</dd>
               <dt className="text-ink/65">Availability</dt>
-              <dd>{a.status === 'sold' ? 'Sold — commission a related work' : 'Available — enquire to confirm'}</dd>
+              <dd>{a.status === 'sold' ? 'Sold — commission a related work'
+                : a.status === 'reserved' ? 'Reserved — enquire to hear if it becomes available'
+                : 'Available — enquire to confirm'}</dd>
               {soldFor && (<>
                 <dt className="text-ink/65">Sale price</dt>
                 <dd>{soldFor}</dd>

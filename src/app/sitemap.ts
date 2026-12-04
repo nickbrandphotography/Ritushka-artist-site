@@ -2,11 +2,13 @@ import type { MetadataRoute } from 'next';
 import { site } from '@/site.config';
 import { artworks, collections, mockups, blog } from '@/lib/data';
 import { allPrintEditions } from '@/lib/prints';
+import { applyLive } from '@/lib/live';
 
 // lastModified is only set where we have a real date (blog posts). Stamping every URL with the
 // build time teaches Google to ignore lastmod, so it is omitted elsewhere.
 // /privacy and /terms are disallowed in robots.ts, so they are left out here too.
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await applyLive();
   const u = (p: string) => new URL(p, site.url).toString();
   const statics = ['', '/about', '/portfolio', '/collections', '/available', '/sold', '/commission', '/framing',
     '/trade', '/trade/interior-designers', '/trade/art-consultants', '/trade/buyers-agents', '/trade/corporate',

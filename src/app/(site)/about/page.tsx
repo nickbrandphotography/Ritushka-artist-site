@@ -11,6 +11,7 @@ import JsonLd from '@/components/JsonLd';
 import { site } from '@/site.config';
 import { buildMetadata } from '@/lib/seo';
 import { graph, personSchema, imageObjectSchema } from '@/lib/schema';
+import { applyLive } from '@/lib/live';
 
 const PORTRAIT = site.artist.portraitPath;
 
@@ -85,7 +86,8 @@ const sections = [
   { id: 'a-word-from-the-artist', label: 'A word from the artist' },
 ];
 
-export default function About() {
+export default async function About() {
+  await applyLive();
   const person = {
     ...personSchema(),
     birthPlace: { '@type': 'Place', name: 'Budapest, Hungary' },

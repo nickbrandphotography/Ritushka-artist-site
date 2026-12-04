@@ -4,6 +4,7 @@ import WallVisualiser, { type VisItem } from '@/components/WallVisualiser';
 import { availableWorks, formatPrice, priceLabel } from '@/lib/data';
 import { allPrintEditions } from '@/lib/prints';
 import { buildMetadata } from '@/lib/seo';
+import { applyLive } from '@/lib/live';
 
 const description =
   'See Ritushka’s original paintings and limited edition prints on your own wall at their real size. Photograph your room, swipe through the works and preview framing.';
@@ -27,7 +28,8 @@ function printSize(wCm: number, hCm: number, imgW: number, imgH: number) {
   return wCm >= hCm ? { dw: wCm, dh: wCm / ratio } : { dw: hCm * ratio, dh: hCm };
 }
 
-export default function ViewOnYourWall() {
+export default async function ViewOnYourWall() {
+  await applyLive();
   // Only works with recorded dimensions can be shown at true scale.
   const originals: VisItem[] = availableWorks()
     .filter((a) => a.widthCm != null && a.heightCm != null)

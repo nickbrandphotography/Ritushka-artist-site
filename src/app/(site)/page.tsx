@@ -8,6 +8,7 @@ import { collections, availableWorks } from '@/lib/data';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
 import { site } from '@/site.config';
+import { applyLive } from '@/lib/live';
 
 const homeTitle = `${site.artist.name} — ${site.artist.tagline}`;
 export const metadata: Metadata = {
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
   title: { absolute: homeTitle },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  await applyLive();
   return (
     <>
       <Hero />

@@ -62,6 +62,7 @@ export const aspect = (a: Artwork): string => `${a.imageWidth} / ${a.imageHeight
 export const priceLabel = (a: Artwork): string =>
   a.status === 'sold'
     ? a.soldPrice != null ? `Sold — ${formatPrice(a.soldPrice, a.currency)}` : 'Sold'
+    : a.status === 'reserved' ? 'Reserved'
     : a.price != null ? formatPrice(a.price, a.currency) : 'Enquire';
 
 /** The achieved price on its own, for the artwork page's specification list. */

@@ -7,6 +7,7 @@ import JsonLd from '@/components/JsonLd';
 import { site } from '@/site.config';
 import { buildMetadata } from '@/lib/seo';
 import { graph, breadcrumbSchema, serviceSchema } from '@/lib/schema';
+import { applyLive } from '@/lib/live';
 
 const description = 'Custom framing for any original painting or commission by Ritushka, in a wide range of materials and finishes, priced individually and quoted up front.';
 
@@ -35,7 +36,8 @@ const faqs = [
   },
 ];
 
-export default function FramingPage() {
+export default async function FramingPage() {
+  await applyLive();
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Custom Framing', path: '/framing' }];
   return (
     <Container className="py-14">

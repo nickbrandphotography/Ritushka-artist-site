@@ -6,9 +6,11 @@ import JsonLd from '@/components/JsonLd';
 import { artworks, collections } from '@/lib/data';
 import { buildMetadata } from '@/lib/seo';
 import { graph, worksListPageSchema } from '@/lib/schema';
+import { applyLive } from '@/lib/live';
 const description = 'The complete portfolio of Ritushka — abstract landscapes, seascapes and large-scale contemporary paintings. Original artworks, available and archived.';
 export const metadata = buildMetadata({ title: 'Portfolio of Abstract Landscapes & Seascapes', description, path: '/portfolio' });
-export default function Portfolio() {
+export default async function Portfolio() {
+  await applyLive();
   return (
     <Container className="py-14">
       <JsonLd data={graph(worksListPageSchema('/portfolio', 'Portfolio — Ritushka', description, artworks))} />

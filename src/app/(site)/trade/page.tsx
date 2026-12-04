@@ -6,13 +6,15 @@ import PageWatermark from '@/components/PageWatermark';
 import { programs } from '@/data/programs';
 import { buildMetadata } from '@/lib/seo';
 import { graph, breadcrumbSchema } from '@/lib/schema';
+import { applyLive } from '@/lib/live';
 
 const list = Object.values(programs);
 const description = 'Trade programs for interior designers, art consultants, buyer’s agents and corporate buyers: trade pricing, reserved previews and bespoke sizing.';
 
 export const metadata = buildMetadata({ title: 'Trade Programs for Designers & Consultants', description, path: '/trade' });
 
-export default function TradeIndex() {
+export default async function TradeIndex() {
+  await applyLive();
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Trade', path: '/trade' }];
   return (
     <PageWatermark src="/about/watermark-trade.jpg">

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { refreshSite } from '@/lib/refresh-site';
 import { listArtworks, saveArtwork } from '@/lib/register-store';
 
 // One-time load of the spreadsheet register (a JSON file made by
@@ -21,6 +22,7 @@ export async function POST(req: Request) {
       await saveArtwork(row, { stampDate: false });
       saved++;
     }
+    if (saved) refreshSite();
     return NextResponse.json({ ok: true, saved, skipped });
   } catch (err) {
     console.error('[api/admin/artworks/import]', err);

@@ -4,8 +4,10 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import PageWatermark from '@/components/PageWatermark';
 import { collections, artworksInCollection } from '@/lib/data';
 import { buildMetadata } from '@/lib/seo';
+import { applyLive } from '@/lib/live';
 export const metadata = buildMetadata({ title: 'Abstract Art Collections by Ritushka', description: 'Browse Ritushka\'s collections of abstract landscapes, seascapes and large-scale contemporary paintings. Original art for collectors, designers and architects.', path: '/collections' });
-export default function CollectionsIndex() {
+export default async function CollectionsIndex() {
+  await applyLive();
   return (
     <PageWatermark src="/about/watermark-collections.jpg">
     <Container className="py-14">

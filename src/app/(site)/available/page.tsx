@@ -8,9 +8,11 @@ import AvailableBanner from '@/components/AvailableBanner';
 import { availableWorks } from '@/lib/data';
 import { buildMetadata } from '@/lib/seo';
 import { graph, worksListPageSchema } from '@/lib/schema';
+import { applyLive } from '@/lib/live';
 const description = 'Original abstract paintings for sale by Ritushka, Lane Cove, Sydney. Browse available works with sizes and prices. Insured worldwide shipping.';
 export const metadata = buildMetadata({ title: 'Original Abstract Paintings for Sale', description, path: '/available' });
-export default function Available() {
+export default async function Available() {
+  await applyLive();
   const works = availableWorks();
   return (
     <>

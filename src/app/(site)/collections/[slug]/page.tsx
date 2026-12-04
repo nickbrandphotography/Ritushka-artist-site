@@ -9,13 +9,16 @@ import JsonLd from '@/components/JsonLd';
 import { collections, getCollection, artworksInCollection, postsForCollection } from '@/lib/data';
 import { buildMetadata } from '@/lib/seo';
 import { graph, collectionPageSchema } from '@/lib/schema';
+import { applyLive } from '@/lib/live';
 
 export function generateStaticParams() { return collections.map(c => ({ slug: c.slug })); }
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  await applyLive();
   const c = getCollection(params.slug); if (!c) return {};
   return buildMetadata({ title: c.seoTitle, description: c.metaDescription, path: `/collections/${c.slug}` });
 }
-export default function CollectionPage({ params }: { params: { slug: string } }) {
+export default async function CollectionPage({ params }: { params: { slug: string } }) {
+  await applyLive();
   const c = getCollection(params.slug); if (!c) notFound();
   const items = artworksInCollection(c.slug);
   const posts = postsForCollection(c.slug);

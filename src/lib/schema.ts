@@ -129,7 +129,7 @@ export const visualArtworkSchema = (a: Artwork) => ({
           : {}),
       } }
     : a.price != null
-      ? { offers: { '@type': 'Offer', price: a.price, priceCurrency: a.currency, availability: 'https://schema.org/InStock', url: abs(`/artwork/${a.slug}`), seller: { '@id': abs('/#organization') } } }
+      ? { offers: { '@type': 'Offer', price: a.price, priceCurrency: a.currency, availability: a.status === 'reserved' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', url: abs(`/artwork/${a.slug}`), seller: { '@id': abs('/#organization') } } }
       : {}),
 });
 

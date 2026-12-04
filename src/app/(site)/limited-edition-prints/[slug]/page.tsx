@@ -11,12 +11,14 @@ import { allPrintEditions, getPrintEdition, PRINT_SPECIFICATION, soldOriginalPri
 import { buildMetadata } from '@/lib/seo';
 import { graph, printProductSchema, breadcrumbSchema } from '@/lib/schema';
 import { printEditions } from '@/data/prints';
+import { applyLive } from '@/lib/live';
 
 export function generateStaticParams() {
   return printEditions.map(p => ({ slug: p.artworkSlug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  await applyLive();
   const edition = getPrintEdition(params.slug);
   if (!edition) return {};
   const { artwork: a, fromPrice, sizes } = edition;
@@ -34,7 +36,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   });
 }
 
-export default function PrintProductPage({ params }: { params: { slug: string } }) {
+export default async function PrintProductPage({ params }: { params: { slug: string } }) {
+  await applyLive();
   const edition = getPrintEdition(params.slug);
   if (!edition) notFound();
   const { artwork: a, sizes, soldOut } = edition;

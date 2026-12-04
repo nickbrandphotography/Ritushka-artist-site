@@ -253,7 +253,7 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
         </table>
       )}
       <p className="mt-8 text-xs text-ink/60">
-        Adding or editing a work here updates the register only. To put a new work on the public website (with room mock-ups), ask Nick / Claude to sync it.{' '}
+        Status, List Price and Sale Price go live on the website when you save (it can take a minute to show). Marking a work Sold, entering a Sale Price, or setting Status to Sold all count as sold; Reserved or On Hold shows it as reserved. Everything else, and new works (with room mock-ups), still needs Nick / Claude to sync it.{' '}
         <button className="underline" onClick={() => importRef.current?.click()}>Import a register file</button>
       </p>
       <input ref={importRef} type="file" accept="application/json,.json" hidden onChange={e => { importFile(e.target.files?.[0]); e.target.value = ''; }} />

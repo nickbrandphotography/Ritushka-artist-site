@@ -9,6 +9,7 @@ import { allPrintEditions, PRINT_SPECIFICATION, PRINT_EDITION_PROMISE } from '@/
 import { buildMetadata } from '@/lib/seo';
 import { graph, printsCollectionPageSchema, faqSchema, breadcrumbSchema } from '@/lib/schema';
 import { site } from '@/site.config';
+import { applyLive } from '@/lib/live';
 
 export const metadata = buildMetadata({
   title: 'Limited Edition Prints',
@@ -51,7 +52,8 @@ const faqs = [
   },
 ];
 
-export default function LimitedEditionPrintsPage() {
+export default async function LimitedEditionPrintsPage() {
+  await applyLive();
   const editions = allPrintEditions();
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Limited Edition Prints', path: '/limited-edition-prints' }];
 

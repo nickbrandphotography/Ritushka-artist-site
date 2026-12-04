@@ -7,8 +7,10 @@ import { mockups } from '@/lib/data';
 import { mockupPairs } from '@/data/pairs';
 import { groupPairs } from '@/lib/groupPairs';
 import { buildMetadata } from '@/lib/seo';
+import { applyLive } from '@/lib/live';
 export const metadata = buildMetadata({ title: 'In Situ — Art in Interiors', description: 'Ritushka\'s paintings styled in living rooms, coastal and luxury homes, apartments and offices: scale and placement references for designers and collectors.', path: '/mockups' });
-export default function MockupsIndex() {
+export default async function MockupsIndex() {
+  await applyLive();
   const groups = groupPairs(mockups, mockupPairs, m => m.slug);
   let rendered = 0;
   return (

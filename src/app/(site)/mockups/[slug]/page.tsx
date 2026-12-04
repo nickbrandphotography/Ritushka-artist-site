@@ -8,14 +8,17 @@ import JsonLd from '@/components/JsonLd';
 import { mockups, getMockup, getArtwork, priceLabel, aspect, collectionName, dims } from '@/lib/data';
 import { buildMetadata } from '@/lib/seo';
 import { graph, imageObjectSchema, breadcrumbSchema } from '@/lib/schema';
+import { applyLive } from '@/lib/live';
 
 export function generateStaticParams() { return mockups.map(m => ({ slug: m.slug })); }
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  await applyLive();
   const m = getMockup(params.slug); if (!m) return {};
   return buildMetadata({ title: m.seoTitle, description: m.metaDescription, path: `/mockups/${m.slug}`, image: m.image });
 }
 
-export default function MockupPage({ params }: { params: { slug: string } }) {
+export default async function MockupPage({ params }: { params: { slug: string } }) {
+  await applyLive();
   const m = getMockup(params.slug); if (!m) notFound();
   const a = getArtwork(m.artworkSlug);
 
