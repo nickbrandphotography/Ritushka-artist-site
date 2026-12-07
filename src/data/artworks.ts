@@ -9,8 +9,8 @@ export const artworks: Artwork[] = [
     "medium": "Acrylic on canvas",
     "widthCm": 122,
     "heightCm": 91,
-    "imageWidth": 2400,
-    "imageHeight": 1803,
+    "imageWidth": 2342,
+    "imageHeight": 1761,
     "palette": "deep teal, seafoam and warm sand",
     "collections": [
       "abstract-seascapes",
@@ -53,7 +53,7 @@ export const artworks: Artwork[] = [
     "medium": "Acrylic on canvas",
     "widthCm": 91,
     "heightCm": 120,
-    "imageWidth": 1801,
+    "imageWidth": 1792,
     "imageHeight": 2400,
     "palette": "frosted aqua, silver and pale blue",
     "collections": [
@@ -142,8 +142,8 @@ export const artworks: Artwork[] = [
     "medium": "Acrylic on canvas",
     "widthCm": 122,
     "heightCm": 91,
-    "imageWidth": 2400,
-    "imageHeight": 1854,
+    "imageWidth": 2362,
+    "imageHeight": 1775,
     "palette": "white and silver on deep black",
     "collections": [
       "other-works",
