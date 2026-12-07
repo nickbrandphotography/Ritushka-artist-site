@@ -1,5 +1,9 @@
 import Link from 'next/link';
 import Container from '@/components/Container';
+
+// Next adds <meta name="robots" content="noindex"> to 404 responses itself.
+export const metadata = { title: 'Page not found' };
+
 export default function NotFound() {
   return (
     <Container className="py-32 text-center">

@@ -73,6 +73,19 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         ],
       },
+      {
+        // Image files served straight from /public (hero banner, og/, about/
+        // photos …). Vercel sends these with max-age=0 by default, so returning
+        // visitors re-download them. Their filenames don't change when an image
+        // is replaced, so cache for a week rather than "forever"; browsers then
+        // revalidate in the background for a further day. /_next/ is excluded:
+        // Next already marks its own static files and optimised images, and
+        // the app/icon.png + app/apple-icon.png routes, which it caches itself.
+        source: '/:path((?!_next/|icon\\.png|apple-icon\\.png).*\\.(?:jpg|jpeg|png|webp|avif|gif|svg|ico))',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' },
+        ],
+      },
     ];
   },
 };
