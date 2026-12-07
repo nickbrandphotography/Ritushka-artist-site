@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useRef, useState } from 'react';
+import PublishButton from './PublishButton';
 import { registerSections, type RegisterField } from '@/lib/register-fields';
 
 type Rec = Record<string, string>;
@@ -227,6 +228,14 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
         <button onClick={() => open(null)} className="rounded-md bg-ink px-4 py-2 text-sm text-white">+ Add artwork</button>
         <a href="/api/admin/artworks/export" className="rounded-md border border-ink/30 px-4 py-2 text-sm text-ink">Download spreadsheet</a>
       </div>
+      <div className="mt-4 rounded-md border border-sand bg-sand/20 p-4">
+        <PublishButton />
+        <p className="mt-2 text-xs text-ink/65">
+          Puts new photos, descriptions, sizes and frames, and new artworks (with room mock-ups), on ritushka.com.
+          Crop each photo to the edge of the canvas before uploading: the first photo is used exactly as uploaded.
+          A new work needs a title, a photo, its height and width; set “Listed Online?” to No to keep a work off the site.
+        </p>
+      </div>
       {notice}
       <p className="mt-3 text-sm text-ink/65">{filtered.length} shown</p>
       {rows.length === 0 ? (
@@ -253,7 +262,7 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
         </table>
       )}
       <p className="mt-8 text-xs text-ink/60">
-        Status, List Price and Sale Price go live on the website when you save (it can take a minute to show). Marking a work Sold, entering a Sale Price, or setting Status to Sold all count as sold; Reserved or On Hold shows it as reserved. Everything else, and new works (with room mock-ups), still needs Nick / Claude to sync it.{' '}
+        Status, List Price and Sale Price go live on the website when you save (it can take a minute to show). Marking a work Sold, entering a Sale Price, or setting Status to Sold all count as sold; Reserved or On Hold shows it as reserved. Photos, descriptions, sizes and new works go live when you press Publish to website.{' '}
         <button className="underline" onClick={() => importRef.current?.click()}>Import a register file</button>
       </p>
       <input ref={importRef} type="file" accept="application/json,.json" hidden onChange={e => { importFile(e.target.files?.[0]); e.target.value = ''; }} />

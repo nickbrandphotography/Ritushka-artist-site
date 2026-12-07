@@ -1,0 +1,61 @@
+# Runs when "Publish to website" is pressed in the Artwork Register admin
+# (src/app/api/admin/publish/route.ts sends a repository_dispatch with a
+# gzipped snapshot of the register's public columns). Updates photos, text and
+# new works, commits, and Vercel redeploys from the push.
+name: Publish register
+
+on:
+  repository_dispatch:
+    types: [publish-register]
+
+concurrency:
+  group: publish-register
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install image tools
+        run: pip install pillow numpy pandas odfpy
+
+      - name: Unpack register snapshot
+        env:
+          SNAPSHOT: ${{ github.event.client_payload.snapshot }}
+        run: |
+          python - <<'PY'
+          import base64, gzip, os
+          data = gzip.decompress(base64.b64decode(os.environ['SNAPSHOT']))
+          open(os.path.join(os.environ['RUNNER_TEMP'], 'register.json'), 'wb').write(data)
+          PY
+
+      - name: Publish changes
+        id: publish
+        env:
+          BASELINE: ${{ github.event.client_payload.baseline }}
+        run: python scripts/publish-from-register.py "$RUNNER_TEMP/register.json" ${BASELINE:+--baseline}
+
+      - name: Commit and push
+        env:
+          SUMMARY: ${{ steps.publish.outputs.summary }}
+        run: |
+          git add -A src/data public/artworks public/mockups public/llms.txt mockups/manifest.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed on the site."
+            exit 0
+          fi
+          [ -n "$SUMMARY" ] || SUMMARY="baseline recorded"
+          git -c user.name=nickbrandphotography \
+              -c user.email=286170417+nickbrandphotography@users.noreply.github.com \
+              commit -m "Publish from Artwork Register: $SUMMARY"
+          git push
