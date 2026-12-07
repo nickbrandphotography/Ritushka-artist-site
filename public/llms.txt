@@ -52,7 +52,7 @@ Every work is an original painting, framed unless noted, shipped worldwide insur
 - Softly Loving Dreamscape — 152 x 91 cm, A$2,950, available: /artwork/softly-loving-dreamscape
 - Strangely Attracted to You — 100 x 120 cm, sold: /artwork/strangely-attracted-to-you
 - Approaching Destination — 91 x 122 cm, A$1,950, available: /artwork/approaching-destination
-- Bush — 91 x 122 cm, A$2,250, available: /artwork/bush
+- Bush — 91 x 122 cm, A$1,950, available: /artwork/bush
 - Deliciousness — 91 x 122 cm, A$1,950, available: /artwork/deliciousness
 - Desire — 91 x 122 cm, A$1,950, available: /artwork/desire
 - Eruption — 122 x 91 cm, sold for A$2,250: /artwork/eruption
@@ -62,6 +62,7 @@ Every work is an original painting, framed unless noted, shipped worldwide insur
 - Peony — Thinking of Me — 120 x 91 cm, A$1,950, available: /artwork/peony-thinking-of-me
 - Horizon — 79 x 138 cm, A$2,200, available: /artwork/horizon
 - Behind the Scenes — 60 x 150 cm, sold for A$4,150: /artwork/behind-the-scenes
+- Lost in Paradise — 122 x 91 cm, A$1,950, available: /artwork/lost-in-paradise
 - Urban Jungle — 110 x 76 cm, A$1,450, available: /artwork/urban-jungle
 - Just Add Champagne — 90 x 90 cm, A$1,000, available: /artwork/just-add-champagne
 - Life Chooses You — 90 x 90 cm, sold for A$2,950: /artwork/life-chooses-you

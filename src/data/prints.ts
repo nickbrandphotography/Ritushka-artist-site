@@ -50,4 +50,5 @@ export const printEditions: PrintEditionRecord[] = [
   { artworkSlug: 'without-sweet-harmony-2' },
   { artworkSlug: 'without-sweet-harmony' },
   { artworkSlug: 'behind-the-scenes' },
+  { artworkSlug: 'lost-in-paradise' },
 ];

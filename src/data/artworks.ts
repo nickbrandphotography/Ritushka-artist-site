@@ -1736,5 +1736,50 @@ export const artworks: Artwork[] = [
     "inspiration": "Getting up close and personal with nature",
     "registerDescription": "The closer I look, Under the bark and dust the grander the scale, the more details I find. .",
     "soldPrice": 4150
+  },
+  {
+    "id": "aw-041",
+    "slug": "lost-in-paradise",
+    "title": "Lost in Paradise",
+    "year": null,
+    "medium": "Acrylic on canvas",
+    "widthCm": 91,
+    "heightCm": 122,
+    "imageWidth": 1790,
+    "imageHeight": 2400,
+    "palette": "teal, deep cobalt and saffron on cream",
+    "collections": [
+      "abstract-landscapes",
+      "textured-abstract-paintings",
+      "contemporary-landscape-art",
+      "blue-abstract-paintings"
+    ],
+    "primaryCollection": "abstract-landscapes",
+    "status": "available",
+    "price": 1950,
+    "currency": "AUD",
+    "orientation": "portrait",
+    "story": "An emerald sanctuary of perpetual twilight, pierced by a cascading waterfall and vivid blooms of birds of paradise.\n\nLost in Paradise is an original painting by Ritushka — a tropical waterfall glimpsed through lush foliage and birds of paradise, worked in teal, deep cobalt and saffron on cream. Built in layers from her Lane Cove studio in Sydney, the surface is developed and reworked so that light seems to shift across it as you move. The painting measures 122 × 91 cm (48 × 35.8 in), 4 cm deep, and is presented in a floating oak frame. A$1,950 framed, with insured worldwide shipping quoted on request.",
+    "shortDescription": "Lost in Paradise — an original abstract landscape painting by Sydney artist Ritushka, 122 × 91 cm (48 × 35.8 in), A$1,950.",
+    "seoTitle": "Lost in Paradise | Original Painting",
+    "metaDescription": "Lost in Paradise, an original abstract landscape painting by Sydney artist Ritushka. 122 × 91 cm. A$1,950, available now. Ships worldwide.",
+    "image": "/artworks/lost-in-paradise.jpg",
+    "alt": "Lost in Paradise — original abstract landscape painting by Ritushka in teal, deep cobalt and saffron on cream, 122 × 91 cm (48 × 35.8 in)",
+    "mockups": [
+      "lost-in-paradise-in-heritage-hallway",
+      "lost-in-paradise-in-hotel-suite-bedroom",
+      "lost-in-paradise-in-japanese-restaurant"
+    ],
+    "inventoryId": "RIT-0041",
+    "depthCm": 4.0,
+    "heightIn": 48.0,
+    "widthIn": 35.8,
+    "depthIn": 1.6,
+    "framed": true,
+    "frameDescription": "Floating oak frame",
+    "edition": "Original",
+    "inspiration": "Nature walks in tropical setting, visiting waterfalls",
+    "registerDescription": "An emerald sanctuary of perpetual twilight, pierced by a cascading waterfall and vivid blooms of birds of paradise.",
+    "soldPrice": null
   }
 ];

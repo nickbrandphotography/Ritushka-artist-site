@@ -1680,5 +1680,47 @@ export const mockups: Mockup[] = [
     "metaDescription": "See Without Sweet Harmony II (91 × 61 cm) by Ritushka hanging in a bedroom, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
     "credit": null,
     "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-121",
+    "slug": "lost-in-paradise-in-heritage-hallway",
+    "sceneId": "heritage-hallway",
+    "room": "Hallway",
+    "artworkSlug": "lost-in-paradise",
+    "title": "Lost in Paradise in a hallway",
+    "image": "/mockups/lost-in-paradise-in-heritage-hallway.jpg",
+    "alt": "Lost in Paradise by Ritushka hanging in a hallway, shown to scale at 122 × 91 cm",
+    "seoTitle": "Lost in Paradise in a Hallway",
+    "metaDescription": "See Lost in Paradise (122 × 91 cm) by Ritushka hanging in a hallway, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-122",
+    "slug": "lost-in-paradise-in-hotel-suite-bedroom",
+    "sceneId": "hotel-suite-bedroom",
+    "room": "Bedroom",
+    "artworkSlug": "lost-in-paradise",
+    "title": "Lost in Paradise in a bedroom",
+    "image": "/mockups/lost-in-paradise-in-hotel-suite-bedroom.jpg",
+    "alt": "Lost in Paradise by Ritushka hanging in a bedroom, shown to scale at 122 × 91 cm",
+    "seoTitle": "Lost in Paradise in a Bedroom",
+    "metaDescription": "See Lost in Paradise (122 × 91 cm) by Ritushka hanging in a bedroom, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-123",
+    "slug": "lost-in-paradise-in-japanese-restaurant",
+    "sceneId": "japanese-restaurant",
+    "room": "Restaurant",
+    "artworkSlug": "lost-in-paradise",
+    "title": "Lost in Paradise in a restaurant",
+    "image": "/mockups/lost-in-paradise-in-japanese-restaurant.jpg",
+    "alt": "Lost in Paradise by Ritushka hanging in a restaurant, shown to scale at 122 × 91 cm",
+    "seoTitle": "Lost in Paradise in a Restaurant",
+    "metaDescription": "See Lost in Paradise (122 × 91 cm) by Ritushka hanging in a restaurant, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
   }
 ];
