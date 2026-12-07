@@ -19,9 +19,19 @@ export default function Page() {
       <h2>Information we collect</h2>
       <p>Only what you submit directly through a form: your name, email address, and — depending on the form — phone
         number, company or studio name, the message you write, and for commission enquiries, a desired size and
-        palette. Newsletter sign-up collects only an email address. This site does not currently use analytics,
-        advertising trackers or cookies of any kind — nothing is collected about your visit beyond what you
-        voluntarily submit.</p>
+        palette. Newsletter sign-up collects only an email address.</p>
+
+      <h2>Analytics and cookies</h2>
+      <p>This site uses Google Analytics to understand how visitors find and use it — for example, which pages are
+        viewed, how long for, roughly where visitors are located (city or country), what device and browser they use,
+        and which website or search brought them here. Google Analytics sets cookies in your browser to do this. It uses
+        your IP address only to estimate location and does not store it; it does not tell us who you are, and we never combine it with
+        information you submit through a form. The data is processed by Google on our behalf; see{' '}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses
+        information from sites that use its services</a>. You can block these cookies in your browser settings or opt out
+        of Google Analytics entirely with Google&rsquo;s{' '}
+        <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">opt-out browser add-on</a>.
+        This site uses no advertising trackers.</p>
 
       <h2>How we use it</h2>
       <p>To respond to your enquiry, progress a commission or trade application, and — only if you&rsquo;ve ticked the
