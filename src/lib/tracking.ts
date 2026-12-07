@@ -1,9 +1,10 @@
 // Per-recipient PDF link tracking for outreach emails.
 //
-// Each outreach email carries its own short link (ritushka.com/r/<code> for
-// Ritushka's introduction PDF, fiftypagesofshades.com/p/<code>/ for the Fifty
-// Pages of Shades collection). The link opens a tiny page that reports the open
-// from the visitor's browser and then shows the PDF.
+// Each Ritushka outreach email carries its own short link, ritushka.com/r/<code>.
+// The link opens a tiny page that reports the open from the visitor's browser
+// and then shows the PDF. Fifty Pages of Shades links (fiftypagesofshades.com/p/)
+// are tracked and listed on that site instead; only codes in this site's
+// TRACKED_LINKS are recorded or listed here.
 //
 // Only opens reported by JavaScript in a real browser count. Corporate email
 // security scanners (Microsoft Safe Links, Mimecast, Proofpoint...) fetch every
@@ -60,7 +61,10 @@ export async function recordOpen(code: string, ua: string): Promise<boolean> {
 
 export async function listLinkStats(): Promise<LinkStats[]> {
   if (!storeEnabled) return [];
-  const codes: string[] = (await redis(['ZREVRANGE', 'trk:index', 0, -1])) || [];
+  const all: string[] = (await redis(['ZREVRANGE', 'trk:index', 0, -1])) || [];
+  // Only this site's links (opens of Fifty Pages links recorded here before
+  // 7 Dec 2026 stay in the database but are listed on fiftypagesofshades.com).
+  const codes = all.filter(c => c in labels);
   if (!codes.length) return [];
   const rows = await pipeline(codes.map(c => ['HGETALL', `trk:${c}`]));
   return codes.map((code, i) => {
