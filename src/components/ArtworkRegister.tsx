@@ -1,12 +1,17 @@
 'use client';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { upload as blobUpload } from '@vercel/blob/client';
 import PublishButton from './PublishButton';
+import { LABELS, publishLabel, type PublishLabel, type PublishedState } from '@/lib/publish-state';
 import { registerSections, type RegisterField } from '@/lib/register-fields';
 
 type Rec = Record<string, string>;
 const IMAGE_FIELD = 'Image URLs';
-const OPEN_SECTIONS = new Set(['Identification', 'Artwork & Story', 'Dimensions', 'Pricing & Sale']);
+const HINTS: Record<string, string> = {
+  'Available Page Position': '1 = first on the Available Works page, 2 = second… Blank = after the numbered works. Goes live when you save.',
+  'Shown Beside': 'Inventory ID of a companion painting (e.g. RIT-0018) to always show side by side, this one on the left. A pair moves together, at the lower of its two positions.',
+};
+const OPEN_SECTIONS = new Set(['Website', 'Identification', 'Artwork & Story', 'Dimensions', 'Pricing & Sale']);
 const input = 'w-full rounded-md border border-sand bg-white px-3 py-2 text-sm text-ink focus:border-sea focus:outline-none';
 
 /** Decode a photo. createImageBitmap first; if the browser can't (Safari with
@@ -56,7 +61,13 @@ async function resize(file: File): Promise<Blob> {
   return new Promise((ok, fail) => canvas.toBlob(b => (b ? ok(b) : fail(new Error('resize failed'))), 'image/jpeg', 0.88));
 }
 
-export default function ArtworkRegister({ initial, thumbs, error }: { initial: Rec[]; thumbs: Record<string, string>; error?: string }) {
+function Badge({ label }: { label?: PublishLabel }) {
+  if (!label) return null;
+  const l = LABELS[label];
+  return <span title={l.hint} className={`inline-block whitespace-nowrap rounded-full border px-2 py-0.5 text-xs ${l.tone}`}>{l.text}</span>;
+}
+
+export default function ArtworkRegister({ initial, thumbs, error, published = {} }: { initial: Rec[]; thumbs: Record<string, string>; error?: string; published?: PublishedState }) {
   const [rows, setRows] = useState<Rec[]>(initial);
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('all');
@@ -65,8 +76,17 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState(error || '');
   const importRef = useRef<HTMLInputElement>(null);
+  // "On website" / "Not published" label per saved row (see lib/publish-state.ts).
+  const [labels, setLabels] = useState<Record<string, PublishLabel>>({});
+  useEffect(() => {
+    let live = true;
+    Promise.all(rows.map(async r => [r['Inventory ID'], await publishLabel(r, published)] as const))
+      .then(list => { if (live) setLabels(Object.fromEntries(list)); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [rows, published]);
 
-  const statuses = registerSections[0].fields.find(f => f.key === 'Status')?.options || [];
+  const statuses = registerSections.flatMap(s => s.fields).find(f => f.key === 'Status')?.options || [];
   const filtered = useMemo(() => rows.filter(r =>
     (status === 'all' || r['Status'] === status) &&
     (!q || Object.values(r).join(' ').toLowerCase().includes(q.toLowerCase()))
@@ -214,6 +234,7 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
       <label key={f.key} htmlFor={id} className={f.type === 'textarea' ? 'sm:col-span-2' : ''}>
         <span className="mb-1 block text-xs font-medium text-ink/65">{f.key}{f.computed ? ' (calculated)' : ''}</span>
         {control}
+        {HINTS[f.key] && <span className="mt-1 block text-xs text-ink/55">{HINTS[f.key]}</span>}
       </label>
     );
   }
@@ -229,7 +250,7 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
       <div>
         <div className="sticky top-0 z-10 -mx-5 flex flex-wrap items-center justify-between gap-3 border-b border-sand bg-bone px-5 py-3 sm:-mx-8 sm:px-8">
           <button className="text-sm text-ink/70 underline" onClick={() => { if (!dirty || confirm('Discard your unsaved changes?')) { setEdit(null); setDirty(false); setMsg(''); } }}>← All artworks</button>
-          <h2 className="font-serif text-2xl text-ink">{edit['Title'] || 'New artwork'} {edit['Inventory ID'] && <span className="text-base text-ink/60">{edit['Inventory ID']}</span>}</h2>
+          <h2 className="font-serif text-2xl text-ink">{edit['Title'] || 'New artwork'} {edit['Inventory ID'] && <span className="text-base text-ink/60">{edit['Inventory ID']}</span>} <Badge label={labels[edit['Inventory ID']]} /></h2>
           <div className="flex gap-2">
             {rows.some(r => r['Inventory ID'] === edit['Inventory ID']) && <button onClick={remove} className="rounded-md border border-red-300 px-4 py-2 text-sm text-red-800">Delete</button>}
             <button onClick={save} disabled={!!busy} className="rounded-md bg-ink px-5 py-2 text-sm text-white disabled:opacity-50">{dirty || !rows.some(r => r['Inventory ID'] === edit['Inventory ID']) ? 'Save' : 'Saved'}</button>
@@ -253,7 +274,7 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
             </label>
           </div>
         </section>
-        {registerSections.map(s => (
+        {[...registerSections].sort((x, y) => Number(y.title === 'Website') - Number(x.title === 'Website')).map(s => (
           <details key={s.title} open={OPEN_SECTIONS.has(s.title)} className="mt-6 rounded-lg border border-sand bg-white/60 p-4">
             <summary className="cursor-pointer font-serif text-xl text-ink">{s.title}</summary>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">{s.fields.map(field)}</div>
@@ -294,7 +315,7 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
         </div>
       ) : (
         <table className="mt-4 w-full text-left text-sm">
-          <thead className="text-ink/65"><tr><th className="py-2 pr-3" /><th className="pr-3">ID</th><th className="pr-3">Title</th><th className="pr-3">Status</th><th className="pr-3">Size</th><th className="pr-3">List price</th><th>Location</th></tr></thead>
+          <thead className="text-ink/65"><tr><th className="py-2 pr-3" /><th className="pr-3">ID</th><th className="pr-3">Title</th><th className="pr-3">Status</th><th className="pr-3">Size</th><th className="pr-3">List price</th><th className="pr-3">Website</th><th className="pr-3" title="Position on the Available Works page">Pos.</th><th>Location</th></tr></thead>
           <tbody>
             {filtered.map(r => (
               <tr key={r['Inventory ID']} onClick={() => open(r)} className="cursor-pointer border-t border-sand hover:bg-sand/30">
@@ -304,6 +325,8 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
                 <td className="pr-3">{r['Status']}</td>
                 <td className="pr-3">{size(r)}</td>
                 <td className="pr-3">{r['List Price'] ? `${r['Currency'] || ''} ${Number(r['List Price']).toLocaleString()}` : ''}</td>
+                <td className="pr-3"><Badge label={labels[r['Inventory ID']]} /></td>
+                <td className="pr-3 text-ink/70">{r['Available Page Position']}</td>
                 <td>{r['Current Location']}</td>
               </tr>
             ))}

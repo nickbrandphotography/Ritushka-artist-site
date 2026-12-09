@@ -15,13 +15,15 @@
 // scripts/sync-register.py (the "Sold" column or a recorded Sale Price), plus
 // the admin's Status dropdown.
 import { artworks } from '@/data/artworks';
+import { artworkPairs } from '@/data/pairs';
 import type { Artwork, Status } from '@/data/types';
 
 const URL_ = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 export const REGISTER_TAG = 'register';
 
-const FIELDS = ['Inventory ID', 'Status', 'Sold', 'List Price', 'Sale Price', 'Currency'] as const;
+const FIELDS = ['Inventory ID', 'Status', 'Sold', 'List Price', 'Sale Price', 'Currency',
+  'Available Page Position', 'Shown Beside'] as const;
 type Row = Partial<Record<(typeof FIELDS)[number], string>>;
 
 async function cachedPipeline(commands: (string | number)[][]): Promise<any[]> {
@@ -36,7 +38,7 @@ async function cachedPipeline(commands: (string | number)[][]): Promise<any[]> {
   return (await res.json()).map((r: any) => r.result);
 }
 
-/** Only the public fields (status and prices) — never buyer or cost data. */
+/** Only the public fields (status, prices, page placement) — never buyer or cost data. */
 async function readRegister(): Promise<Map<string, Row>> {
   const out = new Map<string, Row>();
   if (!URL_ || !TOKEN) return out;
@@ -127,6 +129,7 @@ const original = new Map<string, Artwork>(artworks.map(a => [a.slug, { ...a }]))
 
 function restore(a: Artwork) {
   const o = original.get(a.slug)!;
+  a.position = null;
   a.status = o.status; a.price = o.price; a.soldPrice = o.soldPrice; a.currency = o.currency;
   a.story = o.story; a.shortDescription = o.shortDescription; a.metaDescription = o.metaDescription;
 }
@@ -136,6 +139,25 @@ function restore(a: Artwork) {
  * at the top of any page, generateMetadata or route that shows artworks; the
  * helpers in lib/data.ts then return the live values.
  */
+// Companion pairs shown side by side: src/data/pairs.ts plus any set in the
+// register's "Shown Beside" column (which wins for the works it names).
+let pairs: [string, string][] = artworkPairs;
+export const currentPairs = () => pairs;
+
+function registerPairs(reg: Map<string, Row>): [string, string][] {
+  const slugOf = new Map(artworks.filter(a => a.inventoryId).map(a => [a.inventoryId!.toUpperCase(), a.slug]));
+  const fromReg: [string, string][] = [];
+  const used = new Set<string>();
+  for (const [id, row] of reg) {
+    const left = slugOf.get(id);
+    const right = slugOf.get((row['Shown Beside'] || '').toUpperCase().replace(/\s+/g, ''));
+    if (!left || !right || left === right || used.has(left) || used.has(right)) continue;
+    fromReg.push([left, right]);
+    used.add(left); used.add(right);
+  }
+  return [...artworkPairs.filter(([x, y]) => !used.has(x) && !used.has(y)), ...fromReg];
+}
+
 export async function applyLive(): Promise<void> {
   let reg: Map<string, Row>;
   try {
@@ -144,10 +166,13 @@ export async function applyLive(): Promise<void> {
     console.error('[live] register unavailable, using generated data', err);
     return;
   }
+  pairs = registerPairs(reg);
   for (const a of artworks) {
     restore(a);
     const row = a.inventoryId ? reg.get(a.inventoryId.toUpperCase()) : undefined;
     if (!row) continue;
+    const pos = Number(String(row['Available Page Position'] || '').trim());
+    a.position = Number.isFinite(pos) && pos > 0 ? pos : null;
     const v = liveValues(row);
     if (v.status === a.status && v.price === a.price && v.soldPrice === a.soldPrice) continue;
     const before = { ...a };

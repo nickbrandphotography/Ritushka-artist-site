@@ -38,6 +38,8 @@ export interface Artwork {
    *  sold works, and only where the sale was actually recorded — a sold work
    *  with no recorded figure keeps this null and reads as a plain "Sold". */
   soldPrice: number | null;
+  /** Place on the Available Works page (register "Available Page Position", read live); 1 = first. */
+  position?: number | null;
   orientation: 'landscape' | 'portrait' | 'square';
   story: string; shortDescription: string;
   seoTitle: string; metaDescription: string;

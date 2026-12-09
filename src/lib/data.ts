@@ -11,7 +11,14 @@ export const getCollection = (slug: string): Collection | undefined => collectio
 export const getMockup = (slug: string): Mockup | undefined => mockups.find(m => m.slug === slug);
 export const getPost = (slug: string): BlogPost | undefined => blog.find(p => p.slug === slug);
 
-export const availableWorks = (): Artwork[] => artworks.filter(a => a.status !== 'sold');
+/** Not sold, in the order set by the register's "Available Page Position"
+ *  (numbered works first, lowest first; the rest keep their usual order).
+ *  Companion pairs stay together: Gallery places a pair at its first member. */
+export const availableWorks = (): Artwork[] => artworks
+  .map((a, i) => ({ a, i }))
+  .filter(({ a }) => a.status !== 'sold')
+  .sort((x, y) => (x.a.position ?? Infinity) - (y.a.position ?? Infinity) || x.i - y.i)
+  .map(({ a }) => a);
 export const soldWorks = (): Artwork[] => artworks.filter(a => a.status === 'sold');
 
 export const artworksInCollection = (slug: string): Artwork[] =>

@@ -654,6 +654,20 @@ export const registerSections: RegisterSection[] = [
         "computed": true
       }
     ]
+  },
+  // Added for the website (not a column of "Artwork Records.ods"); read live by src/lib/live.ts.
+  {
+    "title": "Website",
+    "fields": [
+      {
+        "key": "Available Page Position",
+        "type": "number"
+      },
+      {
+        "key": "Shown Beside",
+        "type": "text"
+      }
+    ]
   }
 ];
 

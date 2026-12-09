@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { listArtworks, registerStoreEnabled } from '@/lib/register-store';
 import { artworks } from '@/lib/data';
 import ArtworkRegister from '@/components/ArtworkRegister';
+import published from '@/data/register-published.json';
+import type { PublishedState } from '@/lib/publish-state';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Artwork Register', robots: { index: false, follow: false } };
@@ -26,7 +28,7 @@ export default async function ArtworkRegisterPage() {
           <span>{records.length} artworks</span>
         </nav>
       </header>
-      <ArtworkRegister initial={records} thumbs={thumbs} error={error} />
+      <ArtworkRegister initial={records} thumbs={thumbs} error={error} published={published as PublishedState} />
     </div>
   );
 }

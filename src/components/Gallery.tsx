@@ -1,6 +1,6 @@
 import ArtworkCard from './ArtworkCard';
 import PairedArtworkCards from './PairedArtworkCards';
-import { artworkPairs } from '@/data/pairs';
+import { currentPairs } from '@/lib/live';
 import { groupPairs } from '@/lib/groupPairs';
 import type { Artwork } from '@/data/types';
 
@@ -15,7 +15,7 @@ export default function Gallery({
   items, max, toScaleNote = true, heading,
 }: { items: Artwork[]; max?: number; toScaleNote?: boolean; heading?: 'h2' | 'h3' }) {
   const list = max ? items.slice(0, max) : items;
-  const groups = groupPairs(list, artworkPairs, a => a.slug);
+  const groups = groupPairs(list, currentPairs(), a => a.slug);
   let rendered = 0;
   return (
     <div>
