@@ -1,6 +1,7 @@
 import { gzipSync } from 'node:zlib';
 import { NextResponse } from 'next/server';
 import { listArtworks } from '@/lib/register-store';
+import live from '@/data/register-published.json';
 
 // "Publish to website" in the Artwork Register admin. Behind the Basic Auth
 // gate in middleware.ts.
@@ -16,6 +17,7 @@ export const dynamic = 'force-dynamic';
 
 const REPO = process.env.GITHUB_PUBLISH_REPO || 'nickbrandphotography/Ritushka-artist-site';
 const WORKFLOW = 'publish-register.yml';
+const STATE_FILE = 'src/data/register-published.json';
 const PUBLIC_FIELDS = [
   'Inventory ID', 'Title', 'Series / Collection', 'Status', 'Medium', 'Style / Genre',
   'Subject / Theme', 'Description', 'Sold', 'Inspiration / Location', 'Dominant Colours',
@@ -35,15 +37,24 @@ const gh = (path: string, init?: RequestInit) => fetch(`https://api.github.com/r
   cache: 'no-store',
 });
 
-/** State of the latest publish run, for the admin button. */
+/** For the admin: the latest publish run, what this deployment of the site shows
+ *  (`live`, the publish record built into it) and what has been published but may
+ *  still be deploying (`head`, the record on GitHub). The two differ for the few
+ *  minutes between a publish finishing and Vercel serving the new build. */
 export async function GET() {
   if (!process.env.GITHUB_PUBLISH_TOKEN) return NextResponse.json({ ok: false, error: 'not-configured' });
-  const res = await gh(`/actions/workflows/${WORKFLOW}/runs?per_page=1`);
+  const [res, file] = await Promise.all([
+    gh(`/actions/workflows/${WORKFLOW}/runs?per_page=1`),
+    gh(`/contents/${STATE_FILE}?ref=main`, { headers: { Accept: 'application/vnd.github.raw+json' } }),
+  ]);
   if (!res.ok) return NextResponse.json({ ok: false, error: `github-${res.status}` });
   const run = (await res.json()).workflow_runs?.[0];
+  const head = file.ok ? await file.json().catch(() => null) : null;
   return NextResponse.json({
     ok: true,
     run: run ? { status: run.status, conclusion: run.conclusion, startedAt: run.run_started_at || run.created_at, updatedAt: run.updated_at, url: run.html_url } : null,
+    live,
+    head,
   });
 }
 

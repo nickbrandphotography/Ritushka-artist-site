@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { upload as blobUpload } from '@vercel/blob/client';
-import PublishButton from './PublishButton';
-import { LABELS, publishLabel, type PublishLabel, type PublishedState } from '@/lib/publish-state';
+import PublishButton, { type PublishStatus } from './PublishButton';
+import { LABELS, displayLabel, type PublishLabel, type PublishedState } from '@/lib/publish-state';
 import { registerSections, type RegisterField } from '@/lib/register-fields';
 
 type Rec = Record<string, string>;
@@ -61,6 +61,15 @@ async function resize(file: File): Promise<Blob> {
   return new Promise((ok, fail) => canvas.toBlob(b => (b ? ok(b) : fail(new Error('resize failed'))), 'image/jpeg', 0.88));
 }
 
+/** After a save the site's pages are marked out of date and rebuild on their next visit,
+ *  and that first visit can still get the previous version. Visiting the pages that list
+ *  works by status once, straight away, means real visitors get the new one. */
+function warmPages() {
+  for (const p of ['/', '/available', '/portfolio', '/collections']) {
+    setTimeout(() => fetch(p, { cache: 'no-store', credentials: 'omit' }).catch(() => null), 1500);
+  }
+}
+
 function Badge({ label }: { label?: PublishLabel }) {
   if (!label) return null;
   const l = LABELS[label];
@@ -78,13 +87,15 @@ export default function ArtworkRegister({ initial, thumbs, error, published = {}
   const importRef = useRef<HTMLInputElement>(null);
   // "On website" / "Not published" label per saved row (see lib/publish-state.ts).
   const [labels, setLabels] = useState<Record<string, PublishLabel>>({});
+  const [pub, setPub] = useState<PublishStatus>({ running: false, live: null, head: null });
   useEffect(() => {
     let live = true;
-    Promise.all(rows.map(async r => [r['Inventory ID'], await publishLabel(r, published)] as const))
+    const shown = pub.live || published;
+    Promise.all(rows.map(async r => [r['Inventory ID'], await displayLabel(r, shown, pub.head, pub.running)] as const))
       .then(list => { if (live) setLabels(Object.fromEntries(list)); })
       .catch(() => {});
     return () => { live = false; };
-  }, [rows, published]);
+  }, [rows, published, pub]);
 
   const statuses = registerSections.flatMap(s => s.fields).find(f => f.key === 'Status')?.options || [];
   const filtered = useMemo(() => rows.filter(r =>
@@ -112,6 +123,7 @@ export default function ArtworkRegister({ initial, thumbs, error, published = {}
     setBusy('');
     if (!json.ok) { setMsg(`Not saved: ${json.error || res.status}`); return; }
     const saved: Rec = json.artwork;
+    warmPages();
     setRows(rs => {
       const i = rs.findIndex(r => r['Inventory ID'] === saved['Inventory ID']);
       const next = i >= 0 ? rs.map((r, j) => (j === i ? saved : r)) : [...rs, saved];
@@ -299,7 +311,7 @@ export default function ArtworkRegister({ initial, thumbs, error, published = {}
         <a href="/api/admin/artworks/export" className="rounded-md border border-ink/30 px-4 py-2 text-sm text-ink">Download spreadsheet</a>
       </div>
       <div className="mt-4 rounded-md border border-sand bg-sand/20 p-4">
-        <PublishButton />
+        <PublishButton onStatus={setPub} />
         <p className="mt-2 text-xs text-ink/65">
           Puts new photos, descriptions, sizes and frames, and new artworks (with room mock-ups), on ritushka.com.
           Crop each photo to the edge of the canvas before uploading: the first photo is used exactly as uploaded.
