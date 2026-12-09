@@ -26,3 +26,4 @@ _to_delete/
 
 # Resized image copies, rebuilt by scripts/build-image-variants.mjs
 /public/_img/
+/src/data/image-versions.json

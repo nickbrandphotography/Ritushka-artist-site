@@ -9,7 +9,8 @@
 //
 // WIDTHS must match images.deviceSizes + images.imageSizes in next.config,
 // and the loader in image-loader (which maps a width onto one of these files).
-import { readdir, stat, mkdir } from 'node:fs/promises';
+import { readdir, stat, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import sharp from 'sharp';
 
@@ -62,6 +63,18 @@ async function work(src) {
     made++;
   }
 }
+
+// A content stamp per image, added to its URL by the loader (?v=…). The WebP
+// copies keep the same file name when a photo is replaced and browsers keep
+// them for a week, so without the stamp a returning visitor would see the old
+// photo in the gallery while the artwork page (another size) showed the new one.
+const versions = {};
+for (const src of jobs) {
+  const key = '/' + path.relative(ROOT, src).split(path.sep).join('/');
+  versions[key] = createHash('sha1').update(await readFile(src)).digest('hex').slice(0, 8);
+}
+const sorted = Object.fromEntries(Object.keys(versions).sort().map((k) => [k, versions[k]]));
+await writeFile(path.resolve('src/data/image-versions.json'), JSON.stringify(sorted) + '\n');
 
 // A few images at a time keeps memory steady on the build machine.
 const queue = [...jobs];
