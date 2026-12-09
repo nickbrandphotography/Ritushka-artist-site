@@ -54,4 +54,6 @@ export const printEditions: PrintEditionRecord[] = [
   { artworkSlug: 'another-stunner' },
   { artworkSlug: 'sandy-toes-and-salty-kisses' },
   { artworkSlug: 'nikki-b-landed' },
+  { artworkSlug: 'girls-night-out' },
+  { artworkSlug: 'pink-horizon' },
 ];
