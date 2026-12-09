@@ -29,6 +29,14 @@ async function decode(file: File): Promise<{ src: CanvasImageSource; width: numb
   }
 }
 
+const EXT_TYPES: Record<string, string> = {
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', heic: 'image/heic',
+  heif: 'image/heif', tif: 'image/tiff', tiff: 'image/tiff', gif: 'image/gif', avif: 'image/avif',
+};
+/** Browsers often leave HEIC (and other) files untyped; go by the extension then. */
+const typeOf = (f: File) => (f.type && f.type !== 'application/octet-stream' ? f.type
+  : EXT_TYPES[(f.name.split('.').pop() || '').toLowerCase()] || 'application/octet-stream');
+
 /** Rejects if `p` hasn't settled within `ms` (a stuck decode or upload must not hang the page). */
 function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
   return new Promise((ok, fail) => {
@@ -145,7 +153,7 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
           const blob = await blobUpload(`artworks/${id}/${name}`, f, {
             access: 'public',
             handleUploadUrl: '/api/admin/artworks/upload-token',
-            contentType: f.type || undefined,
+            contentType: typeOf(f),
             multipart: f.size > 8 * 1024 * 1024,
             abortSignal: ctl.signal,
             onUploadProgress: p => setBusy(`Uploading ${label}… ${Math.round(p.percentage)}%`),

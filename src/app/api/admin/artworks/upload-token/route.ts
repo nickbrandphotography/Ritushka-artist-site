@@ -18,7 +18,8 @@ export async function POST(req: Request) {
       onBeforeGenerateToken: async pathname => {
         if (!/^artworks\/[A-Za-z0-9-]+\/[^/]+$/.test(pathname)) throw new Error('bad path');
         return {
-          allowedContentTypes: ['image/*'],
+          // Unlabelled files arrive as octet-stream; the publish step checks it's a photo.
+          allowedContentTypes: ['image/*', 'application/octet-stream'],
           maximumSizeInBytes: 60 * 1024 * 1024,
           addRandomSuffix: true,
         };
