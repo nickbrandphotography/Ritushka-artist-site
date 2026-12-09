@@ -49,7 +49,7 @@ Every work is an original painting, framed unless noted, shipped worldwide insur
 - One of a Kind — 150 x 100 cm, sold: /artwork/one-of-a-kind
 - Paragliding — 150 x 100 cm, A$2,850, available: /artwork/paragliding
 - Plateau — 100 x 150 cm, A$2,950, available: /artwork/plateau
-- Softly Loving Dreamscape — 152 x 91 cm, A$2,950, available: /artwork/softly-loving-dreamscape
+- Softly Loving Dreamscape — 91 x 152 cm, A$2,950, available: /artwork/softly-loving-dreamscape
 - Strangely Attracted to You — 100 x 120 cm, sold: /artwork/strangely-attracted-to-you
 - Approaching Destination — 91 x 122 cm, A$1,950, available: /artwork/approaching-destination
 - Bush — 91 x 122 cm, A$1,950, available: /artwork/bush
@@ -57,7 +57,7 @@ Every work is an original painting, framed unless noted, shipped worldwide insur
 - Desire — 91 x 122 cm, A$1,950, available: /artwork/desire
 - Eruption — 122 x 91 cm, sold for A$2,250: /artwork/eruption
 - River of My Thoughts — 91 x 122 cm, A$1,500, available: /artwork/river-of-my-thoughts
-- The Apostles — 91 x 122 cm, A$2,500, available: /artwork/the-apostles
+- The Apostles — 91 x 122 cm, A$2,250, available: /artwork/the-apostles
 - Aqua Frost — Thinking of You — 120 x 91 cm, A$1,950, available: /artwork/aqua-frost-thinking-of-you
 - Peony — Thinking of Me — 120 x 91 cm, A$1,950, available: /artwork/peony-thinking-of-me
 - Horizon — 79 x 138 cm, A$2,200, available: /artwork/horizon
@@ -90,4 +90,5 @@ Every work is an original painting, framed unless noted, shipped worldwide insur
 - Nikki B Landed — 180 x 120 cm, A$5,800, available: /artwork/nikki-b-landed
 - Girls Night Out — 70 x 55 cm, A$990, available: /artwork/girls-night-out
 - Pink Horizon — 120 x 120 cm, price on application: /artwork/pink-horizon
+- The Arctic — 122 x 91 cm, A$1,950, available: /artwork/the-arctic
 

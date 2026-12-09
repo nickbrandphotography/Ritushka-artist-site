@@ -1932,5 +1932,47 @@ export const mockups: Mockup[] = [
     "metaDescription": "See Pink Horizon (120 × 120 cm) by Ritushka hanging in a boardroom, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
     "credit": null,
     "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-139",
+    "slug": "the-arctic-in-heritage-hallway",
+    "sceneId": "heritage-hallway",
+    "room": "Hallway",
+    "artworkSlug": "the-arctic",
+    "title": "The Arctic in a hallway",
+    "image": "/mockups/the-arctic-in-heritage-hallway.jpg",
+    "alt": "The Arctic by Ritushka hanging in a hallway, shown to scale at 122 × 91 cm",
+    "seoTitle": "The Arctic in a Hallway",
+    "metaDescription": "See The Arctic (122 × 91 cm) by Ritushka hanging in a hallway, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-140",
+    "slug": "the-arctic-in-blue-study",
+    "sceneId": "blue-study",
+    "room": "Study",
+    "artworkSlug": "the-arctic",
+    "title": "The Arctic in a study",
+    "image": "/mockups/the-arctic-in-blue-study.jpg",
+    "alt": "The Arctic by Ritushka hanging in a study, shown to scale at 122 × 91 cm",
+    "seoTitle": "The Arctic in a Study",
+    "metaDescription": "See The Arctic (122 × 91 cm) by Ritushka hanging in a study, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-141",
+    "slug": "the-arctic-in-boutique-hotel-lounge",
+    "sceneId": "boutique-hotel-lounge",
+    "room": "Hotel Lobby",
+    "artworkSlug": "the-arctic",
+    "title": "The Arctic in a hotel lobby",
+    "image": "/mockups/the-arctic-in-boutique-hotel-lounge.jpg",
+    "alt": "The Arctic by Ritushka hanging in a hotel lobby, shown to scale at 122 × 91 cm",
+    "seoTitle": "The Arctic in a Hotel Lobby",
+    "metaDescription": "See The Arctic (122 × 91 cm) by Ritushka hanging in a hotel lobby, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
   }
 ];

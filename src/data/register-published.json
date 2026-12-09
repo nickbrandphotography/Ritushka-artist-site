@@ -21,15 +21,15 @@
  },
  "RIT-0006": {
   "text": "a8a66e9f46d668c4",
-  "image": null
+  "image": "https://ecog8kio8x3bg46t.public.blob.vercel-storage.com/artworks/RIT-0006/img-3369-pZN0qcspAewAJuv7kvf7Or42e3PRQs.jpg"
  },
  "RIT-0007": {
   "text": "1ecb983184b9438c",
   "image": "https://ecog8kio8x3bg46t.public.blob.vercel-storage.com/artworks/RIT-0007/img-3302-pRIxRUqLzMV7Zu2jSXeAPSHAQOXMjb.jpg"
  },
  "RIT-0008": {
-  "text": "1c92df6cbadbd05d",
-  "image": "https://ecog8kio8x3bg46t.public.blob.vercel-storage.com/artworks/RIT-0008/erruption-HTScmWTVZEnqBFPnki1GQbucaySvz5.jpg"
+  "text": "22baa3d700757d4f",
+  "image": "https://ecog8kio8x3bg46t.public.blob.vercel-storage.com/artworks/RIT-0008/img-3384-Prp9dEdvIdmtNhWgdYALv2uMPdTLhV.jpg"
  },
  "RIT-0009": {
   "text": "88cbdc6584d5f668",
@@ -60,8 +60,8 @@
   "image": null
  },
  "RIT-0016": {
-  "text": "8ba5a41527f86d70",
-  "image": null
+  "text": "a4eb4ebe33b37e5e",
+  "image": "https://ecog8kio8x3bg46t.public.blob.vercel-storage.com/artworks/RIT-0016/img-3367-z0l7TXxnX8liSBmlGePtaBUENwTOls.jpg"
  },
  "RIT-0017": {
   "text": "0f8ff991ec95fa16",
@@ -104,7 +104,7 @@
   "image": null
  },
  "RIT-0027": {
-  "text": "40986da0ce26e7f2",
+  "text": "021004c05feaf575",
   "image": null
  },
  "RIT-0028": {
@@ -120,8 +120,8 @@
   "image": null
  },
  "RIT-0031": {
-  "text": "f2637e22ac96aab3",
-  "image": null
+  "text": "4642fc26b243eb23",
+  "image": "https://ecog8kio8x3bg46t.public.blob.vercel-storage.com/artworks/RIT-0031/img-3383-qo1jIVo7ib1ZgPFJKsPUalDZjX4MHy.jpg"
  },
  "RIT-0032": {
   "text": "640f94d443c81802",
@@ -145,7 +145,7 @@
  },
  "RIT-0037": {
   "text": "c37e7f7d7692bb7d",
-  "image": null
+  "image": "https://ecog8kio8x3bg46t.public.blob.vercel-storage.com/artworks/RIT-0037/img-3386-2-AQtWhhKEvP3RJLlPolKELctU2xBNv8.jpg"
  },
  "RIT-0038": {
   "text": "1f9eab1baee7696d",
@@ -182,5 +182,9 @@
  "RIT-0047": {
   "text": "550ef4113209f55e",
   "image": "https://ecog8kio8x3bg46t.public.blob.vercel-storage.com/artworks/RIT-0047/img-3373-c4tjCNeLirS1UyXWKSgr7hRCAydgFw.jpg"
+ },
+ "RIT-0048": {
+  "text": "86ff425474af019d",
+  "image": "https://ecog8kio8x3bg46t.public.blob.vercel-storage.com/artworks/new/img-3370-Sd8v13Z5tt7Eyazu3wexaItdAyVJmM.jpg"
  }
 }
