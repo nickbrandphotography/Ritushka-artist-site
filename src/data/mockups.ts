@@ -1722,5 +1722,47 @@ export const mockups: Mockup[] = [
     "metaDescription": "See Lost in Paradise (122 × 91 cm) by Ritushka hanging in a restaurant, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
     "credit": null,
     "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-124",
+    "slug": "another-stunner-in-heritage-hallway",
+    "sceneId": "heritage-hallway",
+    "room": "Hallway",
+    "artworkSlug": "another-stunner",
+    "title": "Another Stunner in a hallway",
+    "image": "/mockups/another-stunner-in-heritage-hallway.jpg",
+    "alt": "Another Stunner by Ritushka hanging in a hallway, shown to scale at 122 × 91 cm",
+    "seoTitle": "Another Stunner in a Hallway",
+    "metaDescription": "See Another Stunner (122 × 91 cm) by Ritushka hanging in a hallway, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-125",
+    "slug": "another-stunner-in-moody-hotel-bedroom",
+    "sceneId": "moody-hotel-bedroom",
+    "room": "Bedroom",
+    "artworkSlug": "another-stunner",
+    "title": "Another Stunner in a bedroom",
+    "image": "/mockups/another-stunner-in-moody-hotel-bedroom.jpg",
+    "alt": "Another Stunner by Ritushka hanging in a bedroom, shown to scale at 122 × 91 cm",
+    "seoTitle": "Another Stunner in a Bedroom",
+    "metaDescription": "See Another Stunner (122 × 91 cm) by Ritushka hanging in a bedroom, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-126",
+    "slug": "another-stunner-in-walnut-boardroom",
+    "sceneId": "walnut-boardroom",
+    "room": "Boardroom",
+    "artworkSlug": "another-stunner",
+    "title": "Another Stunner in a boardroom",
+    "image": "/mockups/another-stunner-in-walnut-boardroom.jpg",
+    "alt": "Another Stunner by Ritushka hanging in a boardroom, shown to scale at 122 × 91 cm",
+    "seoTitle": "Another Stunner in a Boardroom",
+    "metaDescription": "See Another Stunner (122 × 91 cm) by Ritushka hanging in a boardroom, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
   }
 ];

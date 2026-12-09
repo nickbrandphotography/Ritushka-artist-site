@@ -41,7 +41,7 @@ export const artworks: Artwork[] = [
     "framed": true,
     "frameDescription": "Floating oak frame",
     "edition": "Original",
-    "inspiration": "While I was island hopping in Malaysia",
+    "inspiration": "Island hopping in Malaysia",
     "registerDescription": "Layered blues and whites evoking the movement of tide over sand.",
     "soldPrice": null
   },
@@ -274,7 +274,7 @@ export const artworks: Artwork[] = [
     "widthCm": 122,
     "heightCm": 91,
     "imageWidth": 2400,
-    "imageHeight": 1801,
+    "imageHeight": 1769,
     "palette": "deep ocean blue, teal and breaking white",
     "collections": [
       "abstract-seascapes",
@@ -1780,6 +1780,48 @@ export const artworks: Artwork[] = [
     "edition": "Original",
     "inspiration": "Nature walks in tropical setting, visiting waterfalls",
     "registerDescription": "An emerald sanctuary of perpetual twilight, pierced by a cascading waterfall and vivid blooms of birds of paradise.",
+    "soldPrice": null
+  },
+  {
+    "id": "aw-042",
+    "slug": "another-stunner",
+    "title": "Another Stunner",
+    "year": null,
+    "medium": "Acrylic on canvas",
+    "widthCm": 91,
+    "heightCm": 122,
+    "imageWidth": 1845,
+    "imageHeight": 2400,
+    "palette": "a layered palette of her own",
+    "collections": [
+      "other-works"
+    ],
+    "primaryCollection": "other-works",
+    "status": "available",
+    "price": 1950,
+    "currency": "AUD",
+    "orientation": "portrait",
+    "story": "Vivid orange sunbeams cascade through the misty treetops, lighting up turquoise canopy and sparkling dewdrops.\n\nAnother Stunner is an original painting by Ritushka — an abstract study, worked in a layered palette of her own. Built in layers from her Lane Cove studio in Sydney, the surface is developed and reworked so that light seems to shift across it as you move. The painting measures 122 × 91 cm (48 × 35.8 in). A$1,950 unframed, with insured worldwide shipping quoted on request.",
+    "shortDescription": "Another Stunner — an original  painting by Sydney artist Ritushka, 122 × 91 cm (48 × 35.8 in), A$1,950.",
+    "seoTitle": "Another Stunner | Original Painting",
+    "metaDescription": "Another Stunner, an original painting by Sydney artist Ritushka. An abstract study. 122 × 91 cm. A$1,950, available now. Ships worldwide.",
+    "image": "/artworks/another-stunner.jpg",
+    "alt": "Another Stunner — original  painting by Ritushka in a layered palette of her own, 122 × 91 cm (48 × 35.8 in)",
+    "mockups": [
+      "another-stunner-in-heritage-hallway",
+      "another-stunner-in-moody-hotel-bedroom",
+      "another-stunner-in-walnut-boardroom"
+    ],
+    "inventoryId": "RIT-0042",
+    "depthCm": null,
+    "heightIn": 48.0,
+    "widthIn": 35.8,
+    "depthIn": null,
+    "framed": false,
+    "frameDescription": null,
+    "edition": "Original",
+    "inspiration": null,
+    "registerDescription": "Vivid orange sunbeams cascade through the misty treetops, lighting up turquoise canopy and sparkling dewdrops",
     "soldPrice": null
   }
 ];
