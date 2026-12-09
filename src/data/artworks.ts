@@ -671,14 +671,14 @@ export const artworks: Artwork[] = [
       "coastal-abstract-art"
     ],
     "primaryCollection": "abstract-seascapes",
-    "status": "sold",
-    "price": null,
+    "status": "available",
+    "price": 2100,
     "currency": "AUD",
     "orientation": "portrait",
-    "story": "To stand apart in a sea of conformity is to embody quiet sovereignty-choosing deliberate authenticity over the effortless echo of the crowd.\n\nOne of a Kind is an original painting by Ritushka — sails held on dark, glassy water, worked in deep teal, ink blue and mast white. Built in layers from her Lane Cove studio in Sydney, the surface is developed and reworked so that light seems to shift across it as you move. The painting measures 150 × 100 cm (59.1 × 39.4 in), 4 cm deep, and is presented in a floating oak frame. This work sold. A related painting can be commissioned in a comparable size and palette.",
-    "shortDescription": "One of a Kind — an original abstract seascape painting by Sydney artist Ritushka, 150 × 100 cm (59.1 × 39.4 in).",
+    "story": "In the world of echoes, she remained an original voice- moving with quiet grace, sharp intellect and effortless distinction that needed no applause.\n\nOne of a Kind is an original painting by Ritushka — sails held on dark, glassy water, worked in deep teal, ink blue and mast white. Built in layers from her Lane Cove studio in Sydney, the surface is developed and reworked so that light seems to shift across it as you move. The painting measures 150 × 100 cm (59.1 × 39.4 in), 4 cm deep, and is presented in a floating oak frame. A$2,100 framed, with insured worldwide shipping quoted on request.",
+    "shortDescription": "One of a Kind — an original abstract seascape painting by Sydney artist Ritushka, 150 × 100 cm (59.1 × 39.4 in), A$2,100.",
     "seoTitle": "One of a Kind | Original Painting",
-    "metaDescription": "One of a Kind, an original abstract seascape painting by Sydney artist Ritushka. Sails held on dark, glassy water. 150 × 100 cm. Sold; commissions open.",
+    "metaDescription": "One of a Kind, an original abstract seascape painting by Sydney artist Ritushka. Sails held on dark, glassy water. 150 × 100 cm. A$2,100, available now.",
     "image": "/artworks/one-of-a-kind.jpg",
     "alt": "One of a Kind — original abstract seascape painting by Ritushka in deep teal, ink blue and mast white, 150 × 100 cm (59.1 × 39.4 in)",
     "mockups": [
@@ -694,8 +694,8 @@ export const artworks: Artwork[] = [
     "framed": true,
     "frameDescription": "Floating oak frame",
     "edition": "Original",
-    "inspiration": "Random inspiration after a glass or 2 of wine",
-    "registerDescription": "To stand apart in a sea of conformity is to embody quiet sovereignty-choosing deliberate authenticity over the effortless echo of the crowd.",
+    "inspiration": "Thinking about individuality",
+    "registerDescription": "In the world of echoes, she remained an original voice- moving with quiet grace, sharp intellect and effortless distinction that needed no applause.",
     "soldPrice": null
   },
   {
