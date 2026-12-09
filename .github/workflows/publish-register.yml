@@ -27,7 +27,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install image tools
-        run: pip install pillow numpy pandas odfpy
+        run: pip install pillow pillow-heif numpy pandas odfpy
 
       - name: Unpack register snapshot
         env:

@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useRef, useState } from 'react';
+import { upload as blobUpload } from '@vercel/blob/client';
 import PublishButton from './PublishButton';
 import { registerSections, type RegisterField } from '@/lib/register-fields';
 
@@ -26,6 +27,14 @@ async function decode(file: File): Promise<{ src: CanvasImageSource; width: numb
       setTimeout(() => URL.revokeObjectURL(url), 10000);
     }
   }
+}
+
+/** Rejects if `p` hasn't settled within `ms` (a stuck decode or upload must not hang the page). */
+function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
+  return new Promise((ok, fail) => {
+    const t = setTimeout(() => fail(new Error(`${what} timed out`)), ms);
+    p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); fail(e); });
+  });
 }
 
 /** Resize a photo in the browser to max 2400 px on the long side, as JPEG. */
@@ -94,40 +103,72 @@ export default function ArtworkRegister({ initial, thumbs, error }: { initial: R
 
   async function upload(files: FileList | null) {
     if (!files?.length || !edit) return;
+    const id = (edit['Inventory ID'] || 'new').replace(/[^A-Za-z0-9-]/g, '') || 'new';
+    const list = Array.from(files);
     const urls: string[] = [];
-    for (const f of Array.from(files)) {
-      setBusy(`Uploading ${f.name}…`);
-      let jpeg: Blob;
+    let originals = 0;
+    for (const [n, f] of list.entries()) {
+      const label = `photo ${n + 1} of ${list.length} (${f.name})`;
+      setMsg('');
+      setBusy(`Preparing ${label}…`);
+      let url = '';
+      // 1. Usual route: shrink in the browser to 2400 px, then upload (fast, small).
       try {
-        jpeg = await resize(f);
+        const jpeg = await withTimeout(resize(f), 30000, 'reading the photo');
+        setBusy(`Uploading ${label}…`);
+        const fd = new FormData();
+        fd.append('file', new File([jpeg], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }));
+        fd.append('id', id);
+        const ctl = new AbortController();
+        const t = setTimeout(() => ctl.abort(), 90000);
+        const res = await fetch('/api/admin/artworks/upload', { method: 'POST', body: fd, credentials: 'same-origin', signal: ctl.signal })
+          .finally(() => clearTimeout(t));
+        if (res.status === 401) {
+          setBusy('');
+          setMsg('Your login has expired — reload the page, sign in again, then add the photo again.');
+          return;
+        }
+        const json = await res.json().catch(() => ({}));
+        if (json.ok) url = json.url;
+        else console.error('[upload] resized upload failed', res.status, json);
       } catch (err) {
-        console.error('[upload] could not read', f.name, f.type, err);
-        setBusy('');
-        setMsg(/\.(heic|heif)$/i.test(f.name) || /hei[cf]/i.test(f.type)
-          ? `“${f.name}” is a HEIC photo, which this browser can’t read. Open this page in Safari, or export the photo as JPEG first (in Photos: File → Export → Export 1 Photo → JPEG).`
-          : `“${f.name}” couldn’t be read as a photo (${f.type || 'unknown type'}). Try exporting it as a JPEG first.`);
-        return;
+        console.error('[upload] could not shrink or upload', f.name, f.type, f.size, err);
       }
-      const fd = new FormData();
-      fd.append('file', new File([jpeg], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }));
-      fd.append('id', edit['Inventory ID'] || 'new');
-      const res = await fetch('/api/admin/artworks/upload', { method: 'POST', body: fd, credentials: 'same-origin' })
-        .catch(() => null);
-      const json = res ? await res.json().catch(() => ({})) : { error: 'network' };
-      if (!json.ok) {
-        setBusy('');
-        setMsg(json.error === 'blob-not-configured'
-          ? 'Photo storage isn’t set up yet: connect a Blob store to this project in Vercel → Storage, then redeploy.'
-          : `Upload failed: ${json.error || res?.status}${res?.status === 401 ? ' — your login has expired; reload the page and sign in again.' : ''}`);
-        return;
+      // 2. Fallback: send the original straight to photo storage. The publish
+      //    step resizes it (and converts HEIC) when it goes on the website.
+      if (!url) {
+        try {
+          setBusy(`Uploading ${label} — sending the original, this can take a minute…`);
+          const ctl = new AbortController();
+          const t = setTimeout(() => ctl.abort(), 300000);
+          const name = f.name.replace(/[^A-Za-z0-9.-]+/g, '-').toLowerCase().slice(-80) || 'photo.jpg';
+          const blob = await blobUpload(`artworks/${id}/${name}`, f, {
+            access: 'public',
+            handleUploadUrl: '/api/admin/artworks/upload-token',
+            contentType: f.type || undefined,
+            multipart: f.size > 8 * 1024 * 1024,
+            abortSignal: ctl.signal,
+            onUploadProgress: p => setBusy(`Uploading ${label}… ${Math.round(p.percentage)}%`),
+          }).finally(() => clearTimeout(t));
+          url = blob.url;
+          originals++;
+        } catch (err) {
+          console.error('[upload] original upload failed', f.name, err);
+          setBusy('');
+          setMsg(`“${f.name}” didn’t upload (${(err as Error)?.message || 'unknown error'}). Check the internet connection and try again; if it keeps failing, export the photo as a JPEG first.`);
+          if (urls.length) break;
+          return;
+        }
       }
-      urls.push(json.url);
+      urls.push(url);
     }
     setBusy('');
+    if (!urls.length) return;
     const all = [...(edit[IMAGE_FIELD] || '').split('\n').filter(Boolean), ...urls];
     setEdit(e => ({ ...(e || {}), [IMAGE_FIELD]: all.join('\n'), 'Number of Images': String(all.length), 'Photographed?': 'Yes' }));
     setDirty(true);
-    setMsg(`${urls.length} photo${urls.length > 1 ? 's' : ''} added — click Save to keep ${urls.length > 1 ? 'them' : 'it'}.`);
+    setMsg(`${urls.length} photo${urls.length > 1 ? 's' : ''} added — click Save to keep ${urls.length > 1 ? 'them' : 'it'}.`
+      + (originals ? ' (Sent as the original file; if the preview doesn’t show in this browser, it will still go on the website when you publish.)' : ''));
   }
 
   async function importFile(file: File | undefined) {

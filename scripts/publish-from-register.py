@@ -37,6 +37,12 @@ import urllib.request
 
 from PIL import Image, ImageOps
 
+try:  # iPhone/Mac HEIC originals (uploaded when the browser couldn't shrink them)
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
+except ImportError:
+    pass
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
