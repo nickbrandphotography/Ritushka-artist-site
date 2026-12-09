@@ -23,3 +23,6 @@ __pycache__/
 Australian Art Pricing Research/
 Ritushka_Pricing_Model.ods
 _to_delete/
+
+# Resized image copies, rebuilt by scripts/build-image-variants.mjs
+/public/_img/

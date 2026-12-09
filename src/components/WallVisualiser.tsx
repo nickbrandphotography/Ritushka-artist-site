@@ -7,6 +7,7 @@
 // separately (see src/lib/prints.ts), so the price shown is always the print price alone.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import EnquiryForm from './EnquiryForm';
+import imageLoader from '@/lib/image-loader';
 
 // w × h is the recorded size, shown as text. dw × dh is the size the work is drawn at: the photograph's
 // own proportions at the recorded area, so the image is never cropped or stretched.
@@ -139,7 +140,7 @@ const PAPER_FACE = 2.4;
 const BEVEL = 0.35;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const thumb = (src: string) => `/_next/image?url=${encodeURIComponent(src)}&w=128&q=60`;
+const thumb = (src: string) => imageLoader({ src, width: 128 });
 
 function mouldingStyle(id: string): React.CSSProperties {
   if (id === 'oak')

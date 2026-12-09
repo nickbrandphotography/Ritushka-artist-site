@@ -4,7 +4,9 @@
   "private": true,
   "description": "Ritushka — contemporary abstract landscape & seascape artist. SEO + AI-discovery website.",
   "scripts": {
+    "predev": "node scripts/build-image-variants.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/build-image-variants.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -14,7 +16,8 @@
     "@vercel/blob": "2.8.2",
     "next": "^14.2.35",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "sharp": "^0.33.5"
   },
   "devDependencies": {
     "@types/node": "20.14.0",

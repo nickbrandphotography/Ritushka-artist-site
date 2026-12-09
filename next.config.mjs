@@ -13,12 +13,15 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
-    formats: ['image/avif', 'image/webp'],
-    // Every image on the site ships from /public — there is no remote or
-    // user-supplied image source. A wildcard remotePatterns entry would let
-    // the Image Optimizer fetch and proxy any HTTPS URL (SSRF / cost-abuse
-    // surface) for no benefit. Add a specific hostname here only when a real
-    // remote source (e.g. a CMS media host) is wired in.
+    // Vercel's Image Optimization is not used: the free plan's 5,000 monthly
+    // transformations ran out (Dec 2026) and further images then fail to load.
+    // scripts/build-image-variants.mjs makes the resized WebP copies before
+    // every dev/build run, and this loader points next/image at them.
+    // The widths here must match WIDTHS in the script and the loader.
+    loader: 'custom',
+    loaderFile: './src/lib/image-loader.ts',
+    deviceSizes: [640, 1080, 1920],
+    imageSizes: [128, 384],
   },
   // Titles corrected against the Artwork Register — keep the old URLs alive.
   async redirects() {
