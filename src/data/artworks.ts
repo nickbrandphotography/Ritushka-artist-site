@@ -1885,7 +1885,7 @@ export const artworks: Artwork[] = [
     "price": 5800,
     "currency": "AUD",
     "orientation": "portrait",
-    "story": "Nikki B Landed is an original painting by Ritushka — an abstract study, worked in a layered palette of her own. Built in layers from her Lane Cove studio in Sydney, the surface is developed and reworked so that light seems to shift across it as you move. The painting measures 180 × 120 cm (70.9 × 47.2 in). A$5,800 unframed, with insured worldwide shipping quoted on request.",
+    "story": "Riding the sea breeze, a paraglider descended gracefully, touching down with effortless precision onto weathered, wave-sculpted coastal rocks above the turquoise surf. Nikki B fashion label first piece by Nick Brand.\n\nNikki B Landed is an original painting by Ritushka — an abstract study, worked in a layered palette of her own. Built in layers from her Lane Cove studio in Sydney, the surface is developed and reworked so that light seems to shift across it as you move. The painting measures 180 × 120 cm (70.9 × 47.2 in). A$5,800 unframed, with insured worldwide shipping quoted on request.",
     "shortDescription": "Nikki B Landed — an original  painting by Sydney artist Ritushka, 180 × 120 cm (70.9 × 47.2 in), A$5,800.",
     "seoTitle": "Nikki B Landed | Original Painting",
     "metaDescription": "Nikki B Landed, an original painting by Sydney artist Ritushka. An abstract study. 180 × 120 cm. A$5,800, available now. Ships worldwide.",
@@ -1905,7 +1905,7 @@ export const artworks: Artwork[] = [
     "frameDescription": null,
     "edition": "Original",
     "inspiration": null,
-    "registerDescription": null,
+    "registerDescription": "Riding the sea breeze, a paraglider descended gracefully, touching down with effortless precision onto weathered, wave-sculpted coastal rocks above the turquoise surf. Nikki B fashion label first piece by Nick Brand.",
     "soldPrice": null
   },
   {
