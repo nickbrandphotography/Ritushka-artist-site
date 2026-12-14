@@ -6,11 +6,30 @@ import PlaceholderImage from '@/components/PlaceholderImage';
 import EnquiryForm from '@/components/EnquiryForm';
 import Gallery from '@/components/Gallery';
 import JsonLd from '@/components/JsonLd';
+import WallButtons from '@/components/WallButtons';
+import type { LiveWork } from '@/components/LiveWall';
+import imageVersions from '@/data/image-versions.json';
 import { artworks, getArtwork, relatedArtworks, mockupsForArtwork, collectionName, priceLabel, soldPriceLabel, dims, aspect, framing } from '@/lib/data';
 import { isInPrintProgramme } from '@/lib/prints';
 import { buildMetadata } from '@/lib/seo';
 import { graph, visualArtworkSchema, breadcrumbSchema } from '@/lib/schema';
 import { applyLive } from '@/lib/live';
+
+// Pre-built WebP copies (scripts/build-image-variants.mjs), as lib/image-loader.ts serves them.
+const variant = (src: string, w: number) => {
+  const v = (imageVersions as Record<string, string>)[src];
+  return `/_img${src.replace(/\.(jpe?g|png|webp)$/i, '')}-${w}.webp${v ? `?v=${v}` : ''}`;
+};
+
+/** Works the live camera view can hang (swipe between them): those for sale with a recorded size. */
+function liveWorks(): LiveWork[] {
+  return artworks
+    .filter(w => w.status !== 'sold' && w.widthCm != null && w.heightCm != null && w.imageWidth > 0)
+    .map(w => ({
+      slug: w.slug, title: w.title, image: variant(w.image, 1920), thumb: variant(w.image, 128),
+      pixels: { w: w.imageWidth, h: w.imageHeight }, size: `${w.widthCm} x ${w.heightCm} cm`,
+    }));
+}
 
 export function generateStaticParams() { return artworks.map(a => ({ slug: a.slug })); }
 export async function generateMetadata({ params }: { params: { slug: string } }) {
@@ -122,10 +141,7 @@ export default async function ArtworkPage({ params }: { params: { slug: string }
             <div className="mt-4"><EnquiryForm subject={a.title} kind={a.status === 'sold' ? 'commission' : 'enquiry'} /></div>
           </div>
           {a.status !== 'sold' && a.widthCm != null && a.heightCm != null && (
-            <Link href={`/view-on-your-wall?work=${a.slug}`}
-              className="mt-4 inline-block rounded-full border border-ink px-6 py-2.5 text-sm text-ink transition hover:bg-ink hover:text-bone">
-              See it on your wall
-            </Link>
+            <WallButtons slug={a.slug} works={liveWorks()} />
           )}
           {isInPrintProgramme(a.slug) && (
             <p className="mt-4 text-sm">
