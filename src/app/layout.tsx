@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 import '@/styles/globals.css';
 import { site } from '@/site.config';
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={graph(personSchema(), organizationSchema(), websiteSchema())} />
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-bone">Skip to content</a>
         {children}
+        <Analytics />
       </body>
     </html>
   );
