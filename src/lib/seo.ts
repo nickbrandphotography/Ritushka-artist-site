@@ -8,9 +8,11 @@ interface MetaArgs {
   image?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
+  /** Describes the share image; defaults to the title. */
+  imageAlt?: string;
 }
 
-export function buildMetadata({ title, description, path, image, type = 'website', noindex }: MetaArgs): Metadata {
+export function buildMetadata({ title, description, path, image, type = 'website', noindex, imageAlt }: MetaArgs): Metadata {
   const url = new URL(path, site.url).toString();
   const ogImage = image ? new URL(image, site.url).toString() : new URL(site.defaultOgImage, site.url).toString();
   return {
@@ -20,9 +22,9 @@ export function buildMetadata({ title, description, path, image, type = 'website
     robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {
       title, description, url, siteName: site.brand.name, locale: site.locale, type,
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+      images: [{ url: ogImage, ...(image ? {} : { width: 1200, height: 630 }), alt: imageAlt || title }],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
+    twitter: { card: 'summary_large_image', title, description, images: [{ url: ogImage, alt: imageAlt || title }] },
   };
 }
 

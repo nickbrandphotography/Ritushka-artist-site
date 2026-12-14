@@ -10,6 +10,9 @@ const IMAGE_FIELD = 'Image URLs';
 const HINTS: Record<string, string> = {
   'Available Page Position': '1 = first on the Available Works page, 2 = second… Blank = after the numbered works. Goes live when you save.',
   'Shown Beside': 'Inventory ID of a companion painting (e.g. RIT-0018) to always show side by side, this one on the left. A pair moves together, at the lower of its two positions.',
+  'SEO Meta Title': 'The Google headline for this work, up to about 50 characters: title + what it is (e.g. "Horizon, Panoramic Abstract Landscape"). " | Ritushka" is added automatically. Goes live when you save.',
+  'SEO Meta Description': 'The line under the headline in Google, about 100–125 characters: what the painting shows and where it came from. Leave out the price: the current price or "Sold" is added automatically. Goes live when you save.',
+  'Image Alt Text': 'Describe what the picture shows for someone who can\'t see it, in one sentence (under 135 characters): title, "by Ritushka", then colours, shapes and subject. Used by screen readers, Google Images and AI search. Goes live when you save.',
 };
 const OPEN_SECTIONS = new Set(['Website', 'Identification', 'Artwork & Story', 'Dimensions', 'Pricing & Sale']);
 const input = 'w-full rounded-md border border-sand bg-white px-3 py-2 text-sm text-ink focus:border-sea focus:outline-none';

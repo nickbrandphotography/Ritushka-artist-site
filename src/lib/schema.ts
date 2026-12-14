@@ -96,8 +96,19 @@ export const websiteSchema = () => ({
   },
 });
 
+// A work with a recorded price is also typed Product, so Google can read it as a
+// merchant listing (price and availability in results). Product needs an offer
+// with a price, so works priced on application stay plain VisualArtwork.
+const hasPricedOffer = (a: Artwork) =>
+  (a.status === 'sold' ? a.soldPrice : a.price) != null;
+
 export const visualArtworkSchema = (a: Artwork) => ({
-  '@type': 'VisualArtwork',
+  '@type': hasPricedOffer(a) ? ['VisualArtwork', 'Product'] : 'VisualArtwork',
+  ...(hasPricedOffer(a) ? {
+    brand: { '@type': 'Brand', name: site.artist.name },
+    ...(a.inventoryId ? { sku: a.inventoryId } : {}),
+    category: 'Arts & Entertainment > Hobbies & Creative Arts > Artwork > Paintings',
+  } : {}),
   '@id': abs(`/artwork/${a.slug}#artwork`),
   name: a.title,
   creator: { '@id': abs('/#person') },
@@ -114,9 +125,22 @@ export const visualArtworkSchema = (a: Artwork) => ({
   ...(a.edition ? { artEdition: a.edition } : {}),
   ...(a.year != null ? { dateCreated: String(a.year) } : {}),
   description: a.story.replace(/\n\n/g, ' '),
-  image: abs(a.image),
+  // Image metadata Google Images shows as credit and copyright.
+  image: {
+    '@type': 'ImageObject',
+    contentUrl: abs(a.image),
+    url: abs(a.image),
+    ...(a.imageWidth ? { width: a.imageWidth, height: a.imageHeight } : {}),
+    caption: a.alt,
+    creator: { '@id': abs('/#person') },
+    creditText: site.artist.name,
+    copyrightNotice: `© ${site.artist.name}`,
+    acquireLicensePage: abs('/contact'),
+  },
   url: abs(`/artwork/${a.slug}`),
+  mainEntityOfPage: abs(`/artwork/${a.slug}`),
   inLanguage: 'en-AU',
+  keywords: [a.title, ...a.collections.map(c => c.replace(/-/g, ' ')), a.palette, 'original painting', 'Ritushka', 'Sydney artist'].join(', '),
   // A sold work still carries an Offer, marked SoldOut, so search and AI
   // engines can read the achieved price where one is recorded — the price a
   // painting reached is the strongest signal of the artist's market.
@@ -124,12 +148,13 @@ export const visualArtworkSchema = (a: Artwork) => ({
     ? { offers: {
         '@type': 'Offer',
         availability: 'https://schema.org/SoldOut',
+        itemCondition: 'https://schema.org/NewCondition',
         ...(a.soldPrice != null
           ? { price: a.soldPrice, priceCurrency: a.currency, url: abs(`/artwork/${a.slug}`) }
           : {}),
       } }
     : a.price != null
-      ? { offers: { '@type': 'Offer', price: a.price, priceCurrency: a.currency, availability: a.status === 'reserved' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', url: abs(`/artwork/${a.slug}`), seller: { '@id': abs('/#organization') } } }
+      ? { offers: { '@type': 'Offer', price: a.price, priceCurrency: a.currency, availability: a.status === 'reserved' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', url: abs(`/artwork/${a.slug}`), seller: { '@id': abs('/#organization') } } }
       : {}),
 });
 

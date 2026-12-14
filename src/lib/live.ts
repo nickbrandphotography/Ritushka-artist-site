@@ -23,7 +23,9 @@ const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TO
 export const REGISTER_TAG = 'register';
 
 const FIELDS = ['Inventory ID', 'Status', 'Sold', 'List Price', 'Sale Price', 'Currency',
-  'Available Page Position', 'Shown Beside'] as const;
+  'Available Page Position', 'Shown Beside',
+  // Digital / Web / SEO: when filled in /admin these replace the generated copy.
+  'SEO Meta Title', 'SEO Meta Description', 'Image Alt Text'] as const;
 type Row = Partial<Record<(typeof FIELDS)[number], string>>;
 
 async function cachedPipeline(commands: (string | number)[][]): Promise<any[]> {
@@ -132,6 +134,25 @@ function restore(a: Artwork) {
   a.position = null;
   a.status = o.status; a.price = o.price; a.soldPrice = o.soldPrice; a.currency = o.currency;
   a.story = o.story; a.shortDescription = o.shortDescription; a.metaDescription = o.metaDescription;
+  a.seoTitle = o.seoTitle; a.alt = o.alt;
+}
+
+/** The register's own SEO wording wins over the generated text. The page title
+ *  gets " | Ritushka" from the layout template, so a trailing brand is dropped. */
+function applySeo(a: Artwork, row: Row) {
+  const title = (row['SEO Meta Title'] || '').replace(/\s*[|\u2013\u2014-]\s*Ritushka\s*$/i, '').trim();
+  if (title) a.seoTitle = title;
+  // Price and availability are added here, from the live register values, so
+  // the wording in /admin never goes out of date when a work sells or is re-priced.
+  const meta = (row['SEO Meta Description'] || '').replace(/\s+/g, ' ').trim();
+  if (meta) {
+    const short = a.status === 'sold' ? 'Sold.' : a.price ? `${money(a.price, a.currency)}.` : '';
+    const tail = /A\$|\bsold\b|price/i.test(meta) ? ''
+      : [metaStatus(a), short].find(t => (meta + ' ' + t).length <= 160) ?? '';
+    a.metaDescription = tail ? `${meta} ${tail}` : meta;
+  }
+  const alt = (row['Image Alt Text'] || '').replace(/\s+/g, ' ').trim();
+  if (alt) a.alt = alt;
 }
 
 /**
@@ -174,9 +195,11 @@ export async function applyLive(): Promise<void> {
     const pos = Number(String(row['Available Page Position'] || '').trim());
     a.position = Number.isFinite(pos) && pos > 0 ? pos : null;
     const v = liveValues(row);
-    if (v.status === a.status && v.price === a.price && v.soldPrice === a.soldPrice) continue;
-    const before = { ...a };
-    Object.assign(a, v);
-    rewriteCopy(a, before);
+    if (v.status !== a.status || v.price !== a.price || v.soldPrice !== a.soldPrice) {
+      const before = { ...a };
+      Object.assign(a, v);
+      rewriteCopy(a, before);
+    }
+    applySeo(a, row);
   }
 }

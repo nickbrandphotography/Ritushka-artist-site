@@ -16,7 +16,7 @@ export function generateStaticParams() { return artworks.map(a => ({ slug: a.slu
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   await applyLive();
   const a = getArtwork(params.slug); if (!a) return {};
-  return buildMetadata({ title: a.seoTitle, description: a.metaDescription, path: `/artwork/${a.slug}`, image: a.image });
+  return buildMetadata({ title: a.seoTitle, description: a.metaDescription, path: `/artwork/${a.slug}`, image: a.image, imageAlt: a.alt });
 }
 
 export default async function ArtworkPage({ params }: { params: { slug: string } }) {

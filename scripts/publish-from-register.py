@@ -153,18 +153,19 @@ def rebuild_copy(a, subject):
     """Story and SEO text from the work's current fields (as sync-register.py)."""
     size = sr.size_phrase(a)
     coll = sr.kind_of(a['primaryCollection'])
+    kind = f'{coll} ' if coll else ''  # no double space for works without a collection kind
     a['story'] = sr.build_story({**a, 'description': a.get('registerDescription')}, subject)
     price_txt = sr.money(a['price'], a['currency']) if a.get('price') else None
     sold_txt = sr.money(a['soldPrice'], a['currency']) if a.get('soldPrice') else None
     a['shortDescription'] = (
-        f"{a['title']} — an original {coll} painting by Sydney artist Ritushka"
+        f"{a['title']} — an original {kind}painting by Sydney artist Ritushka"
         + (f", {size}" if size else '')
         + (f", {price_txt}." if price_txt
            else f", sold for {sold_txt}." if sold_txt
            else '.' if size
            else '. Enquire for dimensions and price.'))
     a['metaDescription'] = sr.artwork_meta(a, coll, subject, price_txt, sold_txt)
-    a['alt'] = (f"{a['title']} — original {coll} painting by Ritushka in "
+    a['alt'] = (f"{a['title']} — original {kind}painting by Ritushka in "
                 f"{a['palette']}" + (f", {size}" if size else ''))
 
 
