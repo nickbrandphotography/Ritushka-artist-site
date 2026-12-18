@@ -2033,5 +2033,47 @@ export const artworks: Artwork[] = [
     "inspiration": null,
     "registerDescription": "The Northern Lights ignite the silent Polar Night, rippling across the obsidian sky in luminous curtains of emerald and violet that bridge Earth's frozen crown and the cosmos.",
     "soldPrice": null
+  },
+  {
+    "id": "aw-048",
+    "slug": "safari",
+    "title": "Safari",
+    "year": null,
+    "medium": "Acrylic on canvas",
+    "widthCm": 120,
+    "heightCm": 120,
+    "imageWidth": 2393,
+    "imageHeight": 2400,
+    "palette": "a layered palette of her own",
+    "collections": [
+      "other-works"
+    ],
+    "primaryCollection": "other-works",
+    "status": "available",
+    "price": 1500,
+    "currency": "AUD",
+    "orientation": "square",
+    "story": "Blazing golden sunlight bakes the rust-gold earth and amber grass under a bright cobalt sky. Towering spotted silhouettes and dusty grey giants roam past sage-green trees as heat shimmers across the horizon.\n\nSafari is an original painting by Ritushka — an abstract study, worked in a layered palette of her own. Built in layers from her Lane Cove studio in Sydney, the surface is developed and reworked so that light seems to shift across it as you move. The painting measures 120 × 120 cm (47.2 × 47.2 in). A$1,500 unframed, with insured worldwide shipping quoted on request.",
+    "shortDescription": "Safari — an original painting by Sydney artist Ritushka, 120 × 120 cm (47.2 × 47.2 in), A$1,500.",
+    "seoTitle": "Safari | Original Painting",
+    "metaDescription": "Safari, an original painting by Sydney artist Ritushka. An abstract study. 120 × 120 cm. A$1,500, available now. Ships worldwide.",
+    "image": "/artworks/safari.jpg",
+    "alt": "Safari — original painting by Ritushka in a layered palette of her own, 120 × 120 cm (47.2 × 47.2 in)",
+    "mockups": [
+      "safari-in-wine-bar-banquette",
+      "safari-in-heritage-hallway",
+      "safari-in-architect-studio-entry"
+    ],
+    "inventoryId": "RIT-0046",
+    "depthCm": null,
+    "heightIn": 47.2,
+    "widthIn": 47.2,
+    "depthIn": null,
+    "framed": false,
+    "frameDescription": null,
+    "edition": "Original",
+    "inspiration": null,
+    "registerDescription": "Blazing golden sunlight bakes the rust-gold earth and amber grass under a bright cobalt sky. Towering spotted silhouettes and dusty grey giants roam past sage-green trees as heat shimmers across the horizon.",
+    "soldPrice": null
   }
 ];

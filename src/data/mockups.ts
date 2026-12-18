@@ -1974,5 +1974,47 @@ export const mockups: Mockup[] = [
     "metaDescription": "See The Arctic (122 × 91 cm) by Ritushka hanging in a hotel lobby, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
     "credit": null,
     "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-142",
+    "slug": "safari-in-wine-bar-banquette",
+    "sceneId": "wine-bar-banquette",
+    "room": "Restaurant",
+    "artworkSlug": "safari",
+    "title": "Safari in a restaurant",
+    "image": "/mockups/safari-in-wine-bar-banquette.jpg",
+    "alt": "Safari by Ritushka hanging in a restaurant, shown to scale at 120 × 120 cm",
+    "seoTitle": "Safari in a Restaurant",
+    "metaDescription": "See Safari (120 × 120 cm) by Ritushka hanging in a restaurant, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-143",
+    "slug": "safari-in-heritage-hallway",
+    "sceneId": "heritage-hallway",
+    "room": "Hallway",
+    "artworkSlug": "safari",
+    "title": "Safari in a hallway",
+    "image": "/mockups/safari-in-heritage-hallway.jpg",
+    "alt": "Safari by Ritushka hanging in a hallway, shown to scale at 120 × 120 cm",
+    "seoTitle": "Safari in a Hallway",
+    "metaDescription": "See Safari (120 × 120 cm) by Ritushka hanging in a hallway, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
+  },
+  {
+    "id": "mk-144",
+    "slug": "safari-in-architect-studio-entry",
+    "sceneId": "architect-studio-entry",
+    "room": "Office Reception",
+    "artworkSlug": "safari",
+    "title": "Safari in a office reception",
+    "image": "/mockups/safari-in-architect-studio-entry.jpg",
+    "alt": "Safari by Ritushka hanging in a office reception, shown to scale at 120 × 120 cm",
+    "seoTitle": "Safari in a Office Reception",
+    "metaDescription": "See Safari (120 × 120 cm) by Ritushka hanging in a office reception, composited at true physical scale. Placement and proportion reference for collectors and interior designers. Enquire to acquire or commission.",
+    "credit": null,
+    "aspect": "2528 / 1696"
   }
 ];
